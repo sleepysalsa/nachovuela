@@ -1,0 +1,182 @@
+/* NachoVuela — versión simple (dic-2026).
+   Una sola idea: ver los precios día por día y decidir rápido.
+   Claro, sin animaciones, números alineados. */
+
+:root{
+  --bg:#f6f4ef;
+  --card:#ffffff;
+  --ink:#1b1e24;
+  --ink2:#5b616e;
+  --ink3:#8a909c;
+  --line:#e4e0d7;
+  --line2:#efece5;
+  --brand:#1c2b55;
+  --amber:#e08a00;
+  --amber-bg:#fff4dc;
+  /* escala de precios del calendario: más verde = más barato */
+  --t0:#1f8a4c; --t0-ink:#fff;
+  --t1:#cdeedb; --t1-ink:#0f4d2a;
+  --t2:#f3f1ea; --t2-ink:#3b3f47;
+  --t3:#fbe3dc; --t3-ink:#7a2c17;
+  --sel:#1c2b55;
+  --radius:14px;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit}
+a{color:var(--brand)}
+[hidden]{display:none!important}
+
+/* ---------- arriba ---------- */
+.top{position:sticky;top:0;z-index:20;background:rgba(246,244,239,.94);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  padding:10px max(16px,env(safe-area-inset-left)) 0}
+.top__row{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.marca{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;letter-spacing:-.01em;color:var(--brand);text-decoration:none}
+.marca img{width:30px;height:30px}
+.marca em{font-style:normal;color:var(--amber)}
+.estado{margin-left:auto;font-size:12.5px;color:var(--ink2);text-align:right;line-height:1.25}
+.estado b{color:var(--ink)}
+.estado .punto{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--t0);margin-right:5px;vertical-align:1px}
+.estado.viejo .punto{background:var(--amber)}
+.estado.mal .punto{background:#c0392b}
+.tabs{max-width:1080px;margin:8px auto 0;display:flex;gap:4px}
+.tab{border:0;background:none;padding:9px 14px 10px;font-weight:650;color:var(--ink2);cursor:pointer;
+  border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab.on{color:var(--brand);border-bottom-color:var(--amber)}
+
+main{max-width:1080px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left)) 60px}
+
+/* ---------- tarjetas ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 4px;font-size:19px;letter-spacing:-.01em}
+.card h3{margin:0 0 8px;font-size:15.5px}
+.sub{color:var(--ink2);font-size:13.5px;margin:0}
+.nota{background:var(--amber-bg);border-radius:10px;padding:8px 11px;font-size:13.5px;margin-top:10px}
+.sello{font-size:12px;color:var(--ink3)}
+.sello.viejo{color:var(--amber)}
+
+/* ---------- controles ---------- */
+.ctrls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin-top:12px}
+.fld{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--ink2);font-weight:600}
+.fld select,.fld input{font-size:15px;font-weight:500;color:var(--ink);padding:7px 10px;border:1px solid var(--line);
+  border-radius:9px;background:#fff;min-height:38px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600;cursor:pointer;min-height:34px}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip small{font-weight:500;opacity:.75}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;padding:7px 12px;font-size:13.5px;font-weight:650;cursor:pointer;color:var(--ink2);min-height:36px}
+.seg button.on{background:var(--brand);color:#fff}
+
+/* ---------- destacado ---------- */
+.destacado{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--t0);background:#f1faf4;border-radius:var(--radius);padding:12px 14px;margin-bottom:14px}
+.destacado__ico{font-size:22px;line-height:1}
+.destacado b{font-size:16px}
+.destacado p{margin:2px 0 0;font-size:13.5px;color:var(--ink2)}
+.destacado .btn{margin-left:auto;flex:none}
+
+/* ---------- botones ---------- */
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--brand);background:var(--brand);color:#fff;
+  border-radius:10px;padding:8px 13px;font-weight:650;font-size:14px;text-decoration:none;cursor:pointer;min-height:38px}
+.btn.sec{background:#fff;color:var(--brand)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+
+/* ---------- calendario ---------- */
+.cal__head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px}
+.cal__head h3{margin:0}
+.cal__head .seg{margin-left:auto}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.dia__p .sm,.solo-cel{display:none}
+.cal__dow{font-size:11.5px;font-weight:700;color:var(--ink3);text-align:center;text-transform:uppercase;padding-bottom:2px}
+.dia{position:relative;min-width:0;overflow:hidden;border:1px solid transparent;border-radius:10px;min-height:64px;padding:5px 6px 6px;cursor:pointer;
+  background:var(--t2);color:var(--t2-ink);text-align:left;display:flex;flex-direction:column;gap:1px}
+.dia:disabled{cursor:default}
+.dia__n{font-size:11.5px;font-weight:700;opacity:.75}
+.dia__p{font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-top:auto}
+.dia__x{font-size:11px;font-weight:600;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dia.t0{background:var(--t0);color:var(--t0-ink)}
+.dia.t1{background:var(--t1);color:var(--t1-ink)}
+.dia.t3{background:var(--t3);color:var(--t3-ink)}
+.dia.nada{background:transparent;border:1px dashed var(--line);color:var(--ink3)}
+.dia.nada .dia__p{font-size:12px;font-weight:600}
+.dia.vacio{visibility:hidden}
+.dia.pasado{opacity:.35}
+.dia.sel{outline:3px solid var(--sel);outline-offset:1px}
+.dia.vta{box-shadow:inset 0 0 0 2px var(--amber)}
+.dia .estrella{position:absolute;top:3px;right:5px;font-size:12px}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12px;color:var(--ink2)}
+.leyenda i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+
+/* ---------- detalle del día ---------- */
+.det__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:10px}
+.box{border:1px solid var(--line2);border-radius:11px;padding:10px 12px;background:#fcfbf8}
+.box h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink3)}
+.fila{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed var(--line2);font-size:14px}
+.fila:last-child{border-bottom:0}
+.fila span:last-child{font-weight:700;white-space:nowrap}
+.fila small{color:var(--ink3);font-weight:500}
+.total{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--brand);color:#fff}
+.total b{font-size:22px;letter-spacing:-.02em}
+.total span{font-size:13px;opacity:.85}
+.ok{color:var(--t0);font-weight:700}
+.warn{color:var(--amber);font-weight:700}
+
+/* ---------- destinos ---------- */
+.tabla{width:100%;border-collapse:collapse;font-size:14px}
+.tabla th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink3);font-weight:700;padding:6px 8px;border-bottom:1px solid var(--line)}
+.tabla td{padding:9px 8px;border-bottom:1px solid var(--line2);vertical-align:middle}
+.tabla tr.clic{cursor:pointer}
+.tabla tr.clic:hover td{background:#faf8f3}
+.tabla .num{text-align:right;font-weight:700;white-space:nowrap}
+.grupo td{background:#f1eee7;font-weight:800;font-size:13px;color:var(--brand);padding:7px 8px}
+.badge{display:inline-block;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700;white-space:nowrap}
+.b-op{background:var(--t0);color:#fff}
+.b-bu{background:var(--t1);color:var(--t1-ink)}
+.b-no{background:var(--t2);color:var(--ink2)}
+.b-pa{background:var(--amber-bg);color:#8a5600}
+.tira{display:flex;gap:1px;height:22px;align-items:flex-end;min-width:124px}
+.tira i{flex:1;border-radius:1px;background:var(--line)}
+.tira i.t0{background:var(--t0)}
+.tira i.t1{background:#7fcf9f}
+.tira i.t2{background:#d6d1c4}
+.tira i.t3{background:#e9a48f}
+
+/* ---------- candado ---------- */
+.lock{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;padding:20px}
+.lock form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 22px;width:min(340px,100%);text-align:center}
+.lock img{width:64px;height:64px}
+.lock h1{margin:8px 0 2px;font-size:22px;color:var(--brand)}
+.lock h1 em{font-style:normal;color:var(--amber)}
+.lock input{width:100%;margin:14px 0 10px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:16px;text-align:center}
+.lock button{width:100%}
+.lock .err{color:#c0392b;font-size:13px;margin:8px 0 0}
+
+/* ---------- celular ---------- */
+@media (max-width:640px){
+  html,body{font-size:14.5px}
+  .card{padding:13px;border-radius:12px}
+  main{padding-left:10px;padding-right:10px}
+  .card{padding:12px 10px}
+  .cal{gap:3px}
+  .dia{min-height:54px;padding:4px 4px 5px;border-radius:8px}
+  .dia__p{font-size:15px}
+  .dia__p .lg{display:none}
+  .dia__p .sm{display:inline}
+  .solo-cel{display:inline}
+  .dia__x{font-size:10px}
+  .dia__n{font-size:10.5px}
+  .cal__head .seg{margin-left:0}
+  .destacado{flex-wrap:wrap}
+  .destacado .btn{margin-left:0}
+  .estado{font-size:11.5px}
+  .tabla .ocultable{display:none}
+  .tira{min-width:60px}
+  .tabla td,.tabla th{padding-left:5px;padding-right:5px}
+  .tabla{font-size:13.5px}
+  .destacado__ico{display:none}
+  .tab{padding:8px 10px 9px}
+}

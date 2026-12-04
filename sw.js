@@ -3,15 +3,11 @@
    y se guarda copia en cache; si no hay conexión, se sirve la copia. */
 /* OJO: si SHELL lista un archivo que ya no existe, addAll rechaza, el service
    worker no instala y la PWA se queda con la versión vieja para siempre.
-   v21 (8-sep-2026): se fue la estación Histórico (historico.js/.css). */
-const CACHE = 'nachovuela-v21';
+   v22 (4-dic-2026): la app vuelve a ser simple (index.html + nv.js + nv.css).
+   La terminal 3D quedó en terminal-3d.html, fuera del cache. */
+const CACHE = 'nachovuela-v22';
 const SHELL = [
-  './', './index.html', './styles.css', './app.js',
-  './mundo/mundo.css', './mundo/camara.js', './mundo/estaciones.js', './mundo/arranque.js',
-  './mundo/terminal3d.js', './vendor/three.module.min.js',
-  './mundo/estaciones/mac.js', './mundo/estaciones/mac.css',
-  './mundo/estaciones/carteles.js', './mundo/estaciones/carteles.css',
-  './mundo/estaciones/mostrador.js', './mundo/estaciones/mostrador.css',
+  './', './index.html', './nv.css', './nv.js',
   './manifest.webmanifest', './assets/logo-mark.svg'
 ];
 

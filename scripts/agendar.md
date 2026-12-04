@@ -101,6 +101,27 @@ El resultado de todas las corridas queda en `data/rastrillaje.log`:
 tail -f ~/NachoVuela/data/rastrillaje.log
 ```
 
+## Precios en efectivo de Google Flights (una sola vez)
+
+Después de cada completo, `run.sh` refresca `data/efectivo.json` (pasaje suelto
+en dólares, día por día, para compararlo con las millas de Smiles). Lo hace
+`engine/efectivo.py`, que necesita Python 3.10 o más: no anda con el
+`/usr/bin/python3` (3.9) del resto del motor, así que usa su propio venv.
+Se arma una sola vez:
+
+```bash
+cd ~/NachoVuela
+/opt/homebrew/bin/python3.12 -m venv engine/.venv-gf
+engine/.venv-gf/bin/pip install -r engine/requirements-gf.txt
+```
+
+Si el venv no está, `run.sh` se saltea este paso y sigue como siempre. Se
+refresca como mucho cada 20 h, tarda ~2 min y es a prueba de fallas: si Google
+no contesta, el archivo anterior queda como estaba y la corrida no se entera.
+Para probarlo a mano: `engine/.venv-gf/bin/python engine/efectivo.py`.
+Ojo: Google Flights no permite pedir "con valija", así que son precios sin
+valija despachada (el JSON lo dice con `con_valija: false`).
+
 ## Cambiar los horarios
 
 Editá los `scripts/*.plist` del proyecto (las horas están en
@@ -129,7 +150,8 @@ real no se usa ninguna.
 | `NV_TAPA=Yes\|No` | fingir el estado de la tapa |
 | `NV_ENERGIA=bateria\|corriente` | fingir de dónde toma la energía |
 | `NV_SIN_GIT=1` | no tocar git (ni pull, ni commit, ni push) |
-| `NV_FORZAR=1` | ignorar las compuertas de frescura y de tapa/batería |
+| `NV_FORZAR=1` | ignorar las compuertas de frescura y de tapa/batería (y la de 20 h de los precios en efectivo) |
+| `NV_EFECTIVO=ruta/al/script.py` | usar otro script de efectivo (ej: uno falso de prueba) |
 
 Ejemplo: probar la compuerta de la tapa sin cerrar la tapa.
 

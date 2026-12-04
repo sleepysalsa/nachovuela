@@ -1,0 +1,6 @@
+# Dependencias SOLO de engine/efectivo.py (precios en efectivo de Google Flights).
+# Necesita Python >= 3.10, así que NO corre con el /usr/bin/python3 (3.9) del
+# resto del motor: vive en su propio venv, engine/.venv-gf (ver scripts/agendar.md).
+# Versión probada: 0.11.1 (4-dic-2026). Se fija porque lee una API no oficial de
+# Google y una versión nueva podría cambiar el formato sin avisar.
+flights==0.11.1

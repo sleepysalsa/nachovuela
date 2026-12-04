@@ -40,6 +40,16 @@ LIMITE_COMPLETO_MIN=45
 # saltearía también ese y terminaríamos barriendo cada 3 h en vez de cada 2.
 FRESCO_MIN=90
 
+# Precios en efectivo de Google Flights (engine/efectivo.py). Corre con su
+# propio Python 3.12 (venv en engine/.venv-gf, se arma una vez: ver
+# scripts/agendar.md) porque la librería no anda en el 3.9 del sistema.
+# Se refresca como mucho una vez cada ~20 h y solo después de un completo.
+EFECTIVO_PY="engine/.venv-gf/bin/python"
+EFECTIVO_SCRIPT="${NV_EFECTIVO:-engine/efectivo.py}"
+EFECTIVO_JSON="data/efectivo.json"
+EFECTIVO_FRESCO_MIN=1200   # 20 h
+LIMITE_EFECTIVO_MIN=10     # el script se corta solo a los 8; esto es el seguro duro
+
 # ------------------------------------------------------------------
 # PARA PROBAR (nada de esto se usa en la corrida real)
 #   NV_MOTOR=ruta/al/motor.py     usa otro motor (ej: uno falso de prueba)
@@ -47,6 +57,8 @@ FRESCO_MIN=90
 #   NV_ENERGIA=bateria|corriente  finge de dónde toma la energía
 #   NV_SIN_GIT=1                  no toca git (ni pull, ni commit, ni push)
 #   NV_FORZAR=1                   ignora las compuertas de frescura y tapa
+#                                 (y la de 20 h de los precios en efectivo)
+#   NV_EFECTIVO=ruta/al/script.py usa otro script de efectivo (ej: uno falso)
 # ------------------------------------------------------------------
 MOTOR="${NV_MOTOR:-engine/rastrillar.py}"
 PATRON_MOTOR="$MOTOR"   # con esto buscamos corridas vivas con pgrep
@@ -159,6 +171,38 @@ correr_motor() {
     echo "⚠ Al motor lo mató algo de afuera (otro turno que lo vio colgado, o un kill a mano)."
   fi
   return "$rc"
+}
+
+# Refresca los precios en efectivo de Google Flights (data/efectivo.json).
+# Va DESPUÉS de publicar los extras de un completo y es a prueba de fallas:
+# pase lo que pase acá adentro, el estado de salida de la corrida no cambia y
+# lo ya publicado no se toca. Si el script no consigue ningún día, deja el
+# archivo bueno como estaba (ver engine/efectivo.py).
+correr_efectivo() {
+  if [ ! -x "$EFECTIVO_PY" ]; then
+    echo "ℹ Efectivo: no está el venv ($EFECTIVO_PY), me lo salteo. Se arma una vez, ver scripts/agendar.md."
+    return 0
+  fi
+  local edad
+  edad=$(edad_archivo_min "$EFECTIVO_JSON")
+  if [ "${NV_FORZAR:-0}" != "1" ] && [ "$edad" -lt "$EFECTIVO_FRESCO_MIN" ]; then
+    echo "ℹ Efectivo: el dato tiene ${edad} min (se refresca pasados ${EFECTIVO_FRESCO_MIN}), no hace falta."
+    return 0
+  fi
+  echo "→ $EFECTIVO_PY $EFECTIVO_SCRIPT (tope ${LIMITE_EFECTIVO_MIN} min)"
+  local rc=0
+  correr_con_limite "$LIMITE_EFECTIVO_MIN" "$EFECTIVO_PY" "$EFECTIVO_SCRIPT" || rc=$?
+  if [ "$CORTADO_POR_LIMITE" = "1" ]; then
+    echo "⚠ Efectivo: pasó de ${LIMITE_EFECTIVO_MIN} min y lo corté. Sigo igual."
+  elif [ "$rc" != "0" ]; then
+    echo "⚠ Efectivo terminó con código $rc: dejo el archivo como estaba. Sigo igual."
+    return 0
+  fi
+  # Si lo cortamos a mitad de escribir, filtrar_json (dentro de publicar) lo
+  # revisa y no deja pasar un JSON roto; el script escribe con tmp + replace,
+  # así que en la práctica el archivo o está entero o es el de antes.
+  publicar "efectivo (Google Flights)" "$EFECTIVO_JSON" || true
+  return 0
 }
 
 # Deja pasar solo los .json que de verdad son JSON, y sanea los que no.
@@ -414,6 +458,7 @@ else
       exit 1
     fi
     publicar "extras (etapa 2 de 2)" data/*.json
+    correr_efectivo || true
 
   else
     echo "ℹ El motor todavía no acepta $FLAG_RADAR: hago una sola etapa, como antes."
@@ -421,6 +466,7 @@ else
     correr_motor $EXTRA_CLIMA || rc=$?
     if [ "$rc" != "0" ]; then abortar_por_motor "$rc" "completo"; fi
     publicar "rastrillaje completo" data/*.json
+    correr_efectivo || true
   fi
 fi
 

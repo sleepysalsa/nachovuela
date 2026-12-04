@@ -3,82 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#070a13">
-<title>NachoVuela — la terminal</title>
+<meta name="theme-color" content="#f6f4ef">
+<title>NachoVuela</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/logo-mark.svg">
 <link rel="apple-touch-icon" href="assets/logo-mark.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="NachoVuela">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="mundo/mundo.css">
+<link rel="stylesheet" href="nv.css">
 </head>
-<body class="mundo">
+<body>
 
-<!-- Puerta de entrada -->
 <div class="lock" id="lock" hidden>
-  <div class="lock__box">
-    <img src="assets/logo-mark.svg" alt="" width="84" height="84" class="lock__logo">
-    <div class="lock__name">Nacho<em>Vuela</em></div>
-    <p class="lock__sub">radar privado · ingresá tu clave</p>
-    <form id="lockForm" autocomplete="off">
-      <input type="password" id="lockPin" class="lock__input" placeholder="••••••••" inputmode="text" autocomplete="off">
-      <button type="submit" class="lock__btn">Entrar ✈</button>
-    </form>
-    <p class="lock__err" id="lockErr" hidden>Clave incorrecta, probá de nuevo</p>
+  <form id="lockForm" autocomplete="off">
+    <img src="assets/logo-mark.svg" alt="">
+    <h1>Nacho<em>Vuela</em></h1>
+    <p class="sub">ingresá tu clave</p>
+    <input type="password" id="pin" placeholder="••••••••" autocomplete="off">
+    <button class="btn" type="submit">Entrar</button>
+    <p class="err" id="lockErr" hidden>Clave incorrecta, probá de nuevo</p>
+  </form>
+</div>
+
+<header class="top">
+  <div class="top__row">
+    <a class="marca" href="./"><img src="assets/logo-mark.svg" alt="">Nacho<em>Vuela</em></a>
+    <div class="estado" id="estado"></div>
   </div>
-</div>
+  <nav class="tabs" id="tabs">
+    <button class="tab on" data-view="viaje">Mi viaje</button>
+    <button class="tab" data-view="destinos">Destinos</button>
+    <button class="tab" data-view="info">Datos</button>
+  </nav>
+</header>
 
-<!-- El mundo 3D: la terminal vista desde la butaca de Nacho -->
-<canvas id="mundo3d" aria-hidden="true"></canvas>
+<main id="main"></main>
 
-<!-- Paneles de las estaciones, proyectados sobre el 3D -->
-<div id="estaciones"></div>
-
-<!-- La visera de tu gorra: asoma arriba, como en primera persona -->
-<div id="visera" aria-hidden="true">
-  <svg viewBox="0 0 900 120" preserveAspectRatio="none">
-    <defs><linearGradient id="vg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1c2b55"/><stop offset="1" stop-color="#0d1530"/></linearGradient></defs>
-    <path d="M0,0 H900 V38 C760,118 140,118 0,38 Z" fill="url(#vg)"/>
-    <path d="M40,40 C220,104 680,104 860,40" fill="none" stroke="#f5a623" stroke-width="3" stroke-dasharray="6 6" opacity=".55"/>
-    <text x="450" y="80" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="900" font-size="30" fill="#f3efe4" opacity=".85">Nacho<tspan fill="#ffd479" font-style="italic">Vuela</tspan></text>
-  </svg>
-</div>
-
-<!-- HUD -->
-<a class="hud hud--marca" href="#" id="hudTop"><img src="assets/logo-mark.svg" alt=""><b>Nacho<em>Vuela</em></b></a>
-<div class="hud hud--estado" id="hudEstado"><i></i><span>cargando…</span></div>
-<!-- Tres paradas y una sola salida. Llegadas pasó a ser la pestaña "Vueltas"
-     del Tablero y el Histórico vive ahora en la ficha de cada destino. -->
-<nav class="brujula" id="brujula" aria-label="Estaciones">
-  <button data-est="mac">💻 Buscar</button>
-  <button data-est="partidas">🛫 Tablero</button>
-  <button data-est="mostrador">📰 Revistas</button>
-  <button class="volver" data-est="" title="Volver a mirar alrededor (Esc)">↩ Salir</button>
-</nav>
-<div class="hud hud--pista" id="hudPista">movete con el mouse para mirar · scrolleá o hacé clic para acercarte</div>
-
-<!-- Hoja reutilizada de la app: Armador y fichas de destino -->
-<div class="sheet" id="sheet" aria-hidden="true">
-  <div class="sheet__backdrop" data-close></div>
-  <div class="sheet__panel" role="dialog" aria-modal="true">
-    <button class="sheet__close" data-close aria-label="Cerrar">✕</button>
-    <div class="sheet__body" id="sheetBody"></div>
-  </div>
-</div>
-
-<script>window.NV_CINE = true;</script>
-<script src="app.js"></script>
-<script src="mundo/camara.js"></script>
-<script src="mundo/estaciones.js"></script>
-<script src="mundo/estaciones/mac.js"></script>
-<script src="mundo/estaciones/carteles.js"></script>
-<script src="mundo/estaciones/mostrador.js"></script>
-<script type="module" src="mundo/terminal3d.js"></script>
-<script src="mundo/arranque.js"></script>
+<script src="nv.js"></script>
 </body>
 </html>
