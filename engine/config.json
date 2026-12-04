@@ -86,5 +86,21 @@
     "ninos": 2,
     "bebes": 0
   },
-  "_pasajeros_nota": "Con cuántos pasajeros la app abre los links a Smiles (vos, ella y las dos nenas). SOLO afecta los links: el calendario de precios que rastrilla el motor no cambia por cantidad de pasajeros (verificado: adults=1 y adults=3 devuelven exactamente lo mismo). Si algún día viajan solos, cambiá los números acá y los botones 'Abrir en Smiles' salen con la búsqueda ya armada."
+  "_pasajeros_nota": "Con cuántos pasajeros la app abre los links a Smiles (vos, ella y las dos nenas). SOLO afecta los links: el calendario de precios que rastrilla el motor no cambia por cantidad de pasajeros (verificado: adults=1 y adults=3 devuelven exactamente lo mismo). Si algún día viajan solos, cambiá los números acá y los botones 'Abrir en Smiles' salen con la búsqueda ya armada.",
+  "plan": {
+    "nombre": "Miami en familia 2027",
+    "destino": "miami",
+    "ida": {
+      "origen": "EZE",
+      "destino": "MIA",
+      "mes": "2027-05"
+    },
+    "vuelta": {
+      "origen": "MIA",
+      "destino": "EZE",
+      "fecha": "2027-06-09"
+    },
+    "nota": "La vuelta ya está: 9-jun directo por American con valija. Falta la ida en mayo."
+  },
+  "_plan_nota": "El viaje que estás armando. La app abre en esta pantalla: calendario de idas del mes elegido contra la vuelta fija. El motor de efectivo (Google Flights) consulta estos tramos. Para cambiarlo, tocá destino/mes/fecha acá o desde la app."
 }
