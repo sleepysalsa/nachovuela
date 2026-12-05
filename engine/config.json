@@ -82,11 +82,12 @@
   "precio_milla_ars": 2.9,
   "_precio_milla_nota": "Lo que te cuesta comprar 1 milla en pesos (Galicia 2,90 / Smiles directo 3,62). El motor lo convierte a USD con el dólar MEP del día.",
   "pasajeros": {
-    "adultos": 2,
-    "ninos": 2,
-    "bebes": 0
+    "adultos": 4,
+    "ninos": 1,
+    "bebes": 1,
+    "detalle": "4 adultos, una nena de 2 años y una bebé de menos de 1 año (va a upa, sin asiento)"
   },
-  "_pasajeros_nota": "Con cuántos pasajeros la app abre los links a Smiles (vos, ella y las dos nenas). SOLO afecta los links: el calendario de precios que rastrilla el motor no cambia por cantidad de pasajeros (verificado: adults=1 y adults=3 devuelven exactamente lo mismo). Si algún día viajan solos, cambiá los números acá y los botones 'Abrir en Smiles' salen con la búsqueda ya armada.",
+  "_pasajeros_nota": "El grupo que viaja, en total (6 personas: 4 adultos + la nena de 2 + la bebé). Asientos que hacen falta = adultos + niños (la bebé va a upa). La app arma los links de Smiles con este grupo y calcula los totales de la familia. El afecta los links: el calendario de precios que rastrilla el motor no cambia por cantidad de pasajeros (verificado: adults=1 y adults=3 devuelven exactamente lo mismo). Si algún día viajan solos, cambiá los números acá y los botones 'Abrir en Smiles' salen con la búsqueda ya armada.",
   "plan": {
     "nombre": "Miami en familia 2027",
     "destino": "miami",
