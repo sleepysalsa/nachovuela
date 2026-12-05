@@ -1,9 +1,15 @@
 {
- "generado": "2026-12-04T17:20:00-03:00",
+ "generado": "2026-12-05T11:23:00-03:00",
  "fuente": "Smiles, búsqueda vuelo por vuelo en el navegador",
+ "pasajeros": {
+  "adultos": 4,
+  "ninos": 1,
+  "bebes": 1
+ },
+ "asientos_necesarios": 5,
  "por_persona": true,
  "tarifa": "Club Smiles",
- "nota": "Relevado a mano: el robot no puede ver la lista de vuelos de Smiles (la bloquea). El calendario solo da el más barato del día, que en mayo casi siempre es Avianca con escala.",
+ "nota": "Buscado en Smiles para el grupo entero (4 adultos, 1 chico y 1 bebé a upa): Smiles solo muestra los vuelos con al menos 5 asientos libres, y a veces a un precio más alto que para una persona sola. Precio por persona, tarifa Club. Los bebés no ocupan asiento y se pagan aparte.",
  "aerolineas": {
   "AA": "American",
   "AR": "Aerolíneas Argentinas",
@@ -18,909 +24,3008 @@
    "destino": "MIA",
    "dias": {
     "2027-05-01": {
+     "consultado": "2026-12-05T11:23:00-03:00",
+     "mas_barato": {
+      "aerolinea": "AV",
+      "millas": 273600,
+      "escalas": 1
+     },
      "directos": [
       {
        "aerolinea": "AR",
-       "millas": 270900
+       "vuelo": "AR1304",
+       "millas": 305200,
+       "millas_sin_club": 332000,
+       "sale": "08:00",
+       "llega": "16:15",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1302",
+       "millas": 305200,
+       "millas_sin_club": 332000,
+       "sale": "22:45",
+       "llega": "07:00",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
       },
       {
        "aerolinea": "AA",
+       "vuelo": "AA908",
        "millas": 326900,
-       "vuelo": "AA908",
-       "sale": "22:20",
-       "llega": "06:45",
-       "llega_dia": "+1"
-      }
-     ],
-     "con_escala": [
-      {
-       "aerolinea": "AV",
-       "millas": 273600,
-       "escalas": 1
-      },
-      {
-       "aerolinea": "CM",
-       "millas": 323900,
-       "escalas": 1
-      }
-     ]
-    },
-    "2027-05-02": {
-     "directos": [
-      {
-       "aerolinea": "AR",
-       "millas": 222000
-      },
-      {
-       "aerolinea": "AA",
-       "millas": 326900,
-       "vuelo": "AA908",
-       "sale": "22:20",
-       "llega": "06:45",
-       "llega_dia": "+1"
-      }
-     ],
-     "con_escala": [
-      {
-       "aerolinea": "OB",
-       "millas": 244500,
-       "escalas": 1
-      },
-      {
-       "aerolinea": "AV",
-       "millas": 273600,
-       "escalas": 1
-      }
-     ]
-    },
-    "2027-05-03": {
-     "directos": [
-      {
-       "aerolinea": "AR",
-       "millas": 222000
-      },
-      {
-       "aerolinea": "AA",
-       "millas": 326900,
-       "vuelo": "AA908",
-       "sale": "22:20",
-       "llega": "06:45",
-       "llega_dia": "+1"
-      }
-     ],
-     "con_escala": [
-      {
-       "aerolinea": "AA",
-       "millas": 269400,
-       "escalas": 1
-      },
-      {
-       "aerolinea": "AV",
-       "millas": 273600,
-       "escalas": 1
-      }
-     ]
-    },
-    "2027-05-04": {
-     "directos": [
-      {
-       "aerolinea": "AR",
-       "millas": 247200
-      },
-      {
-       "aerolinea": "AA",
-       "millas": 326900,
-       "vuelo": "AA908",
-       "sale": "22:20",
-       "llega": "06:45",
-       "llega_dia": "+1"
-      }
-     ],
-     "con_escala": [
-      {
-       "aerolinea": "AV",
-       "millas": 107200,
-       "escalas": 1
-      },
-      {
-       "aerolinea": "AA",
-       "millas": 269400,
-       "escalas": 1
-      }
-     ]
-    },
-    "2027-05-05": {
-     "directos": [
-      {
-       "aerolinea": "AR",
-       "millas": 270900
-      },
-      {
-       "aerolinea": "AA",
-       "millas": 435800,
-       "vuelo": "AA908",
-       "sale": "22:20",
-       "llega": "06:45",
-       "llega_dia": "+1"
-      }
-     ],
-     "con_escala": [
-      {
-       "aerolinea": "AV",
-       "millas": 107200,
-       "escalas": 1
-      },
-      {
-       "aerolinea": "OB",
-       "millas": 244500,
-       "escalas": 1
-      }
-     ]
-    },
-    "2027-05-06": {
-     "directos": [
-      {
-       "aerolinea": "AR",
-       "millas": 199600
-      },
-      {
-       "aerolinea": "AA",
-       "millas": 326900,
-       "vuelo": "AA908",
-       "sale": "22:20",
-       "llega": "06:45",
-       "llega_dia": "+1"
-      }
-     ],
-     "con_escala": [
-      {
-       "aerolinea": "AV",
-       "millas": 107200,
-       "escalas": 1
-      },
-      {
-       "aerolinea": "AA",
-       "millas": 269400,
-       "escalas": 1
-      }
-     ]
-    },
-    "2027-05-07": {
-     "directos": [
-      {
-       "aerolinea": "AR",
-       "millas": 222000
-      },
-      {
-       "aerolinea": "AA",
-       "millas": 609300,
-       "vuelo": "AA908",
-       "sale": "22:20",
-       "llega": "06:45",
-       "llega_dia": "+1"
-      }
-     ],
-     "con_escala": [
-      {
-       "aerolinea": "AV",
-       "millas": 273600,
-       "escalas": 1
-      },
-      {
-       "aerolinea": "OB",
-       "millas": 283800,
-       "escalas": 1
-      }
-     ]
-    },
-    "2027-05-08": {
-     "directos": [
-      {
-       "aerolinea": "AR",
-       "millas": 247200
-      },
-      {
-       "aerolinea": "AA",
-       "millas": 326900,
-       "vuelo": "AA908",
-       "sale": "22:20",
-       "llega": "06:45",
-       "llega_dia": "+1"
-      }
-     ],
-     "con_escala": [
-      {
-       "aerolinea": "AV",
-       "millas": 273600,
-       "escalas": 1
-      },
-      {
-       "aerolinea": "CM",
-       "millas": 302700,
-       "escalas": 1
-      }
-     ]
-    },
-    "2027-05-09": {
-     "directos": [
-      {
-       "aerolinea": "AR",
-       "millas": 222000
-      },
-      {
-       "aerolinea": "AA",
-       "millas": 326900,
-       "vuelo": "AA908",
-       "sale": "22:20",
-       "llega": "06:45",
-       "llega_dia": "+1"
-      }
-     ],
-     "con_escala": [
-      {
-       "aerolinea": "AV",
-       "millas": 107200,
-       "escalas": 1
-      },
-      {
-       "aerolinea": "OB",
-       "millas": 244500,
-       "escalas": 1
-      }
-     ]
-    },
-    "2027-05-10": {
-     "directos": [
-      {
-       "aerolinea": "AR",
-       "millas": 199600
-      },
-      {
-       "aerolinea": "AA",
-       "millas": 215700,
-       "vuelo": "AA908",
+       "millas_sin_club": 356000,
        "sale": "22:20",
        "llega": "06:45",
        "llega_dia": "+1",
        "cabina": "Económica",
-       "asientos": 9
+       "asientos": 9,
+       "duracion_min": 565
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA900",
+       "millas": 368600,
+       "millas_sin_club": 401000,
+       "sale": "20:45",
+       "llega": "05:10",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
       }
      ],
      "con_escala": [
       {
        "aerolinea": "AV",
-       "millas": 107200,
-       "escalas": 1
+       "vuelo": "AV88+AV4",
+       "millas": 273600,
+       "millas_sin_club": 304000,
+       "sale": "07:10",
+       "llega": "18:05",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 715,
+       "escalas": 1,
+       "via": "Bogotá"
+      },
+      {
+       "aerolinea": "CM",
+       "vuelo": "CM439+CM485",
+       "millas": 323900,
+       "millas_sin_club": 353000,
+       "sale": "22:53",
+       "llega": "16:57",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 1144,
+       "escalas": 1,
+       "via": "Panamá"
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA954+AA2017",
+       "millas": 860700,
+       "millas_sin_club": 910000,
+       "sale": "21:10",
+       "llega": "11:53",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 943,
+       "escalas": 1,
+       "via": "Nueva York"
+      }
+     ],
+     "vuelos_vistos": 29
+    },
+    "2027-05-02": {
+     "consultado": "2026-12-05T11:23:00-03:00",
+     "mas_barato": {
+      "aerolinea": "AR",
+      "millas": 222000,
+      "escalas": 0
+     },
+     "directos": [
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1304",
+       "millas": 222000,
+       "millas_sin_club": 242000,
+       "sale": "08:00",
+       "llega": "16:15",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1302",
+       "millas": 305200,
+       "millas_sin_club": 332000,
+       "sale": "22:45",
+       "llega": "07:00",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA908",
+       "millas": 326900,
+       "millas_sin_club": 356000,
+       "sale": "22:20",
+       "llega": "06:45",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA900",
+       "millas": 368600,
+       "millas_sin_club": 401000,
+       "sale": "20:45",
+       "llega": "05:10",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
+      }
+     ],
+     "con_escala": [
+      {
+       "aerolinea": "OB",
+       "vuelo": "OB709+OB766",
+       "millas": 244500,
+       "millas_sin_club": 266000,
+       "sale": "14:55",
+       "llega": "06:25",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 8,
+       "duracion_min": 990,
+       "escalas": 1,
+       "via": "Santa Cruz de La Sierra"
+      },
+      {
+       "aerolinea": "AV",
+       "vuelo": "AV218+AV126",
+       "millas": 273600,
+       "millas_sin_club": 304000,
+       "sale": "01:35",
+       "llega": "12:25",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 710,
+       "escalas": 1,
+       "via": "Bogotá"
+      },
+      {
+       "aerolinea": "CM",
+       "vuelo": "CM653+CM441",
+       "millas": 302700,
+       "millas_sin_club": 329000,
+       "sale": "10:45",
+       "llega": "22:39",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 774,
+       "escalas": 1,
+       "via": "Panamá"
+      }
+     ],
+     "vuelos_vistos": 38
+    },
+    "2027-05-03": {
+     "consultado": "2026-12-05T11:23:00-03:00",
+     "mas_barato": {
+      "aerolinea": "AR",
+      "millas": 222000,
+      "escalas": 0
+     },
+     "directos": [
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1304",
+       "millas": 222000,
+       "millas_sin_club": 242000,
+       "sale": "08:00",
+       "llega": "16:15",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA900",
+       "millas": 264900,
+       "millas_sin_club": 288000,
+       "sale": "20:45",
+       "llega": "05:10",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA908",
+       "millas": 435800,
+       "millas_sin_club": 460000,
+       "sale": "22:20",
+       "llega": "06:45",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 565
+      }
+     ],
+     "con_escala": [
+      {
+       "aerolinea": "AV",
+       "vuelo": "AV218+AV126",
+       "millas": 273600,
+       "millas_sin_club": 304000,
+       "sale": "01:35",
+       "llega": "12:25",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 710,
+       "escalas": 1,
+       "via": "Bogotá"
+      },
+      {
+       "aerolinea": "CM",
+       "vuelo": "CM364+CM240",
+       "millas": 302700,
+       "millas_sin_club": 329000,
+       "sale": "09:04",
+       "llega": "19:39",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 695,
+       "escalas": 1,
+       "via": "Panamá"
       },
       {
        "aerolinea": "OB",
-       "millas": 244500,
-       "escalas": 1
+       "vuelo": "OB709+OB766",
+       "millas": 322400,
+       "millas_sin_club": 351000,
+       "sale": "14:55",
+       "llega": "06:25",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 990,
+       "escalas": 1,
+       "via": "Santa Cruz de La Sierra"
       }
-     ]
+     ],
+     "vuelos_vistos": 32
+    },
+    "2027-05-04": {
+     "consultado": "2026-12-05T11:23:00-03:00",
+     "mas_barato": {
+      "aerolinea": "AR",
+      "millas": 247200,
+      "escalas": 0
+     },
+     "directos": [
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1302",
+       "millas": 247200,
+       "millas_sin_club": 269000,
+       "sale": "22:45",
+       "llega": "07:00",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 5,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA900",
+       "millas": 264900,
+       "millas_sin_club": 288000,
+       "sale": "20:45",
+       "llega": "05:10",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA908",
+       "millas": 609300,
+       "millas_sin_club": 645000,
+       "sale": "22:20",
+       "llega": "06:45",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 565
+      }
+     ],
+     "con_escala": [
+      {
+       "aerolinea": "AV",
+       "vuelo": "AV218+AV126",
+       "millas": 273600,
+       "millas_sin_club": 304000,
+       "sale": "01:35",
+       "llega": "12:25",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 710,
+       "escalas": 1,
+       "via": "Bogotá"
+      },
+      {
+       "aerolinea": "CM",
+       "vuelo": "CM364+CM240",
+       "millas": 302700,
+       "millas_sin_club": 329000,
+       "sale": "09:04",
+       "llega": "19:39",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 695,
+       "escalas": 1,
+       "via": "Panamá"
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA954+AA2017",
+       "millas": 860700,
+       "millas_sin_club": 910000,
+       "sale": "21:10",
+       "llega": "11:53",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 943,
+       "escalas": 1,
+       "via": "Nueva York"
+      }
+     ],
+     "vuelos_vistos": 32
+    },
+    "2027-05-05": {
+     "consultado": "2026-12-05T11:23:00-03:00",
+     "mas_barato": {
+      "aerolinea": "AV",
+      "millas": 107200,
+      "escalas": 1
+     },
+     "directos": [
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA908",
+       "millas": 264900,
+       "millas_sin_club": 288000,
+       "sale": "22:20",
+       "llega": "06:45",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
+      },
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1302",
+       "millas": 270900,
+       "millas_sin_club": 295000,
+       "sale": "22:45",
+       "llega": "07:00",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA900",
+       "millas": 435800,
+       "millas_sin_club": 460000,
+       "sale": "20:45",
+       "llega": "05:10",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 565
+      }
+     ],
+     "con_escala": [
+      {
+       "aerolinea": "AV",
+       "vuelo": "AV88+AV6",
+       "millas": 107200,
+       "millas_sin_club": 115000,
+       "sale": "07:10",
+       "llega": "23:30",
+       "cabina": "Económica",
+       "asientos": 5,
+       "duracion_min": 1040,
+       "escalas": 1,
+       "via": "Bogotá"
+      },
+      {
+       "aerolinea": "CM",
+       "vuelo": "CM364+CM240",
+       "millas": 302700,
+       "millas_sin_club": 329000,
+       "sale": "09:04",
+       "llega": "19:39",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 695,
+       "escalas": 1,
+       "via": "Panamá"
+      },
+      {
+       "aerolinea": "OB",
+       "vuelo": "OB709+OB766",
+       "millas": 322400,
+       "millas_sin_club": 351000,
+       "sale": "14:55",
+       "llega": "06:25",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 990,
+       "escalas": 1,
+       "via": "Santa Cruz de La Sierra"
+      }
+     ],
+     "vuelos_vistos": 30
+    },
+    "2027-05-06": {
+     "consultado": "2026-12-05T11:23:00-03:00",
+     "mas_barato": {
+      "aerolinea": "AR",
+      "millas": 199600,
+      "escalas": 0
+     },
+     "directos": [
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1304",
+       "millas": 199600,
+       "millas_sin_club": 217000,
+       "sale": "08:00",
+       "llega": "16:15",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1302",
+       "millas": 247200,
+       "millas_sin_club": 269000,
+       "sale": "22:45",
+       "llega": "07:00",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA908",
+       "millas": 264900,
+       "millas_sin_club": 288000,
+       "sale": "22:20",
+       "llega": "06:45",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA900",
+       "millas": 435800,
+       "millas_sin_club": 460000,
+       "sale": "20:45",
+       "llega": "05:10",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 565
+      }
+     ],
+     "con_escala": [
+      {
+       "aerolinea": "AV",
+       "vuelo": "AV218+AV126",
+       "millas": 273600,
+       "millas_sin_club": 304000,
+       "sale": "01:35",
+       "llega": "12:25",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 710,
+       "escalas": 1,
+       "via": "Bogotá"
+      },
+      {
+       "aerolinea": "CM",
+       "vuelo": "CM364+CM240",
+       "millas": 302700,
+       "millas_sin_club": 329000,
+       "sale": "09:04",
+       "llega": "19:39",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 695,
+       "escalas": 1,
+       "via": "Panamá"
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA954+AA2017",
+       "millas": 860700,
+       "millas_sin_club": 910000,
+       "sale": "21:10",
+       "llega": "11:53",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 943,
+       "escalas": 1,
+       "via": "Nueva York"
+      }
+     ],
+     "vuelos_vistos": 28
+    },
+    "2027-05-07": {
+     "consultado": "2026-12-05T11:23:00-03:00",
+     "mas_barato": {
+      "aerolinea": "AR",
+      "millas": 222000,
+      "escalas": 0
+     },
+     "directos": [
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1304",
+       "millas": 222000,
+       "millas_sin_club": 242000,
+       "sale": "08:00",
+       "llega": "16:15",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1302",
+       "millas": 305200,
+       "millas_sin_club": 332000,
+       "sale": "22:45",
+       "llega": "07:00",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 6,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA900",
+       "millas": 609300,
+       "millas_sin_club": 645000,
+       "sale": "20:45",
+       "llega": "05:10",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 565
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA908",
+       "millas": 609300,
+       "millas_sin_club": 645000,
+       "sale": "22:20",
+       "llega": "06:45",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 565
+      }
+     ],
+     "con_escala": [
+      {
+       "aerolinea": "AV",
+       "vuelo": "AV218+AV126",
+       "millas": 273600,
+       "millas_sin_club": 304000,
+       "sale": "01:35",
+       "llega": "12:25",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 710,
+       "escalas": 1,
+       "via": "Bogotá"
+      },
+      {
+       "aerolinea": "CM",
+       "vuelo": "CM364+CM240",
+       "millas": 302700,
+       "millas_sin_club": 329000,
+       "sale": "09:04",
+       "llega": "19:39",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 695,
+       "escalas": 1,
+       "via": "Panamá"
+      },
+      {
+       "aerolinea": "OB",
+       "vuelo": "OB701+OB762",
+       "millas": 322400,
+       "millas_sin_club": 351000,
+       "sale": "02:50",
+       "llega": "15:25",
+       "cabina": "Económica",
+       "asientos": 5,
+       "duracion_min": 815,
+       "escalas": 1,
+       "via": "Santa Cruz de La Sierra"
+      }
+     ],
+     "vuelos_vistos": 28
+    },
+    "2027-05-08": {
+     "consultado": "2026-12-05T11:23:00-03:00",
+     "mas_barato": {
+      "aerolinea": "AR",
+      "millas": 247200,
+      "escalas": 0
+     },
+     "directos": [
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1304",
+       "millas": 247200,
+       "millas_sin_club": 269000,
+       "sale": "08:00",
+       "llega": "16:15",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1302",
+       "millas": 247200,
+       "millas_sin_club": 269000,
+       "sale": "22:45",
+       "llega": "07:00",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 5,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA908",
+       "millas": 435800,
+       "millas_sin_club": 460000,
+       "sale": "22:20",
+       "llega": "06:45",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 565
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA900",
+       "millas": 609300,
+       "millas_sin_club": 645000,
+       "sale": "20:45",
+       "llega": "05:10",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 565
+      }
+     ],
+     "con_escala": [
+      {
+       "aerolinea": "AV",
+       "vuelo": "AV218+AV126",
+       "millas": 273600,
+       "millas_sin_club": 304000,
+       "sale": "01:35",
+       "llega": "12:25",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 710,
+       "escalas": 1,
+       "via": "Bogotá"
+      },
+      {
+       "aerolinea": "CM",
+       "vuelo": "CM653+CM432",
+       "millas": 302700,
+       "millas_sin_club": 329000,
+       "sale": "10:45",
+       "llega": "02:37",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 1012,
+       "escalas": 1,
+       "via": "Panamá"
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA954+AA2017",
+       "millas": 860700,
+       "millas_sin_club": 910000,
+       "sale": "21:10",
+       "llega": "11:53",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 943,
+       "escalas": 1,
+       "via": "Nueva York"
+      }
+     ],
+     "vuelos_vistos": 21
+    },
+    "2027-05-09": {
+     "consultado": "2026-12-05T11:23:00-03:00",
+     "mas_barato": {
+      "aerolinea": "AR",
+      "millas": 222000,
+      "escalas": 0
+     },
+     "directos": [
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1304",
+       "millas": 222000,
+       "millas_sin_club": 242000,
+       "sale": "08:00",
+       "llega": "16:15",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1302",
+       "millas": 305200,
+       "millas_sin_club": 332000,
+       "sale": "22:45",
+       "llega": "07:00",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA900",
+       "millas": 326900,
+       "millas_sin_club": 356000,
+       "sale": "20:45",
+       "llega": "05:10",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA908",
+       "millas": 435800,
+       "millas_sin_club": 460000,
+       "sale": "22:20",
+       "llega": "06:45",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 565
+      }
+     ],
+     "con_escala": [
+      {
+       "aerolinea": "OB",
+       "vuelo": "OB709+OB766",
+       "millas": 244500,
+       "millas_sin_club": 266000,
+       "sale": "14:55",
+       "llega": "06:25",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 8,
+       "duracion_min": 990,
+       "escalas": 1,
+       "via": "Santa Cruz de La Sierra"
+      },
+      {
+       "aerolinea": "AV",
+       "vuelo": "AV218+AV126",
+       "millas": 273600,
+       "millas_sin_club": 304000,
+       "sale": "01:35",
+       "llega": "12:25",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 710,
+       "escalas": 1,
+       "via": "Bogotá"
+      },
+      {
+       "aerolinea": "CM",
+       "vuelo": "CM653+CM441",
+       "millas": 302700,
+       "millas_sin_club": 329000,
+       "sale": "10:45",
+       "llega": "22:39",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 774,
+       "escalas": 1,
+       "via": "Panamá"
+      }
+     ],
+     "vuelos_vistos": 31
+    },
+    "2027-05-10": {
+     "consultado": "2026-12-05T11:23:00-03:00",
+     "mas_barato": {
+      "aerolinea": "AR",
+      "millas": 222000,
+      "escalas": 0
+     },
+     "directos": [
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1304",
+       "millas": 222000,
+       "millas_sin_club": 242000,
+       "sale": "08:00",
+       "llega": "16:15",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1302",
+       "millas": 247200,
+       "millas_sin_club": 269000,
+       "sale": "22:45",
+       "llega": "07:00",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 6,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA900",
+       "millas": 264900,
+       "millas_sin_club": 288000,
+       "sale": "20:45",
+       "llega": "05:10",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA908",
+       "millas": 264900,
+       "millas_sin_club": 288000,
+       "sale": "22:20",
+       "llega": "06:45",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
+      }
+     ],
+     "con_escala": [
+      {
+       "aerolinea": "OB",
+       "vuelo": "OB709+OB766",
+       "millas": 244500,
+       "millas_sin_club": 266000,
+       "sale": "14:55",
+       "llega": "06:25",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 8,
+       "duracion_min": 990,
+       "escalas": 1,
+       "via": "Santa Cruz de La Sierra"
+      },
+      {
+       "aerolinea": "AV",
+       "vuelo": "AV218+AV126",
+       "millas": 273600,
+       "millas_sin_club": 304000,
+       "sale": "01:35",
+       "llega": "12:25",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 710,
+       "escalas": 1,
+       "via": "Bogotá"
+      },
+      {
+       "aerolinea": "CM",
+       "vuelo": "CM364+CM240",
+       "millas": 302700,
+       "millas_sin_club": 329000,
+       "sale": "09:04",
+       "llega": "19:39",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 695,
+       "escalas": 1,
+       "via": "Panamá"
+      }
+     ],
+     "vuelos_vistos": 34
     },
     "2027-05-11": {
+     "consultado": "2026-12-05T11:23:00-03:00",
+     "mas_barato": {
+      "aerolinea": "AV",
+      "millas": 107200,
+      "escalas": 1
+     },
      "directos": [
       {
-       "aerolinea": "AA",
-       "millas": 215700,
-       "vuelo": "AA908",
-       "sale": "22:20",
-       "llega": "06:45",
-       "llega_dia": "+1"
+       "aerolinea": "AR",
+       "vuelo": "AR1302",
+       "millas": 247200,
+       "millas_sin_club": 269000,
+       "sale": "22:45",
+       "llega": "07:00",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
       },
       {
-       "aerolinea": "AR",
-       "millas": 247200
+       "aerolinea": "AA",
+       "vuelo": "AA908",
+       "millas": 264900,
+       "millas_sin_club": 288000,
+       "sale": "22:20",
+       "llega": "06:45",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA900",
+       "millas": 435800,
+       "millas_sin_club": 460000,
+       "sale": "20:45",
+       "llega": "05:10",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 565
       }
      ],
      "con_escala": [
       {
        "aerolinea": "AV",
+       "vuelo": "AV8396+AV8",
        "millas": 107200,
-       "escalas": 1
+       "millas_sin_club": 115000,
+       "sale": "16:50",
+       "llega": "03:45",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 6,
+       "duracion_min": 715,
+       "escalas": 1,
+       "via": "Bogotá"
       },
       {
        "aerolinea": "CM",
+       "vuelo": "CM364+CM240",
        "millas": 302700,
-       "escalas": 1
+       "millas_sin_club": 329000,
+       "sale": "09:04",
+       "llega": "19:39",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 695,
+       "escalas": 1,
+       "via": "Panamá"
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA954+AA2017",
+       "millas": 860700,
+       "millas_sin_club": 910000,
+       "sale": "21:10",
+       "llega": "11:53",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 943,
+       "escalas": 1,
+       "via": "Nueva York"
       }
-     ]
+     ],
+     "vuelos_vistos": 33
     },
     "2027-05-12": {
+     "consultado": "2026-12-05T11:23:00-03:00",
+     "mas_barato": {
+      "aerolinea": "AV",
+      "millas": 107200,
+      "escalas": 1
+     },
      "directos": [
       {
        "aerolinea": "AR",
-       "millas": 247200
+       "vuelo": "AR1302",
+       "millas": 247200,
+       "millas_sin_club": 269000,
+       "sale": "22:45",
+       "llega": "07:00",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 6,
+       "duracion_min": 555
       },
       {
        "aerolinea": "AA",
-       "millas": 326900,
        "vuelo": "AA908",
+       "millas": 264900,
+       "millas_sin_club": 288000,
        "sale": "22:20",
        "llega": "06:45",
-       "llega_dia": "+1"
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA900",
+       "millas": 435800,
+       "millas_sin_club": 460000,
+       "sale": "20:45",
+       "llega": "05:10",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 565
       }
      ],
      "con_escala": [
       {
        "aerolinea": "AV",
+       "vuelo": "AV88+AV6",
        "millas": 107200,
-       "escalas": 1
+       "millas_sin_club": 115000,
+       "sale": "07:10",
+       "llega": "23:30",
+       "cabina": "Económica",
+       "asientos": 6,
+       "duracion_min": 1040,
+       "escalas": 1,
+       "via": "Bogotá"
       },
       {
        "aerolinea": "OB",
+       "vuelo": "OB709+OB766",
        "millas": 244500,
-       "escalas": 1
+       "millas_sin_club": 266000,
+       "sale": "14:55",
+       "llega": "06:25",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 6,
+       "duracion_min": 990,
+       "escalas": 1,
+       "via": "Santa Cruz de La Sierra"
+      },
+      {
+       "aerolinea": "CM",
+       "vuelo": "CM364+CM240",
+       "millas": 302700,
+       "millas_sin_club": 329000,
+       "sale": "09:04",
+       "llega": "19:39",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 695,
+       "escalas": 1,
+       "via": "Panamá"
       }
-     ]
+     ],
+     "vuelos_vistos": 30
     },
     "2027-05-13": {
+     "consultado": "2026-12-05T11:23:00-03:00",
+     "mas_barato": {
+      "aerolinea": "AR",
+      "millas": 199600,
+      "escalas": 0
+     },
      "directos": [
       {
        "aerolinea": "AR",
-       "millas": 199600
+       "vuelo": "AR1304",
+       "millas": 199600,
+       "millas_sin_club": 217000,
+       "sale": "08:00",
+       "llega": "16:15",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
       },
       {
        "aerolinea": "AA",
-       "millas": 326900,
        "vuelo": "AA908",
+       "millas": 264900,
+       "millas_sin_club": 288000,
        "sale": "22:20",
        "llega": "06:45",
-       "llega_dia": "+1"
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
+      },
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1302",
+       "millas": 270900,
+       "millas_sin_club": 295000,
+       "sale": "22:45",
+       "llega": "07:00",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA900",
+       "millas": 609300,
+       "millas_sin_club": 645000,
+       "sale": "20:45",
+       "llega": "05:10",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 565
       }
      ],
      "con_escala": [
       {
        "aerolinea": "OB",
+       "vuelo": "OB709+OB762",
        "millas": 244500,
-       "escalas": 1
+       "millas_sin_club": 266000,
+       "sale": "14:55",
+       "llega": "15:25",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 8,
+       "duracion_min": 1530,
+       "escalas": 1,
+       "via": "Santa Cruz de La Sierra"
       },
       {
        "aerolinea": "AV",
+       "vuelo": "AV218+AV126",
        "millas": 273600,
-       "escalas": 1
+       "millas_sin_club": 304000,
+       "sale": "01:35",
+       "llega": "12:25",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 710,
+       "escalas": 1,
+       "via": "Bogotá"
+      },
+      {
+       "aerolinea": "CM",
+       "vuelo": "CM364+CM240",
+       "millas": 302700,
+       "millas_sin_club": 329000,
+       "sale": "09:04",
+       "llega": "19:39",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 695,
+       "escalas": 1,
+       "via": "Panamá"
       }
-     ]
+     ],
+     "vuelos_vistos": 26
     },
     "2027-05-14": {
+     "consultado": "2026-12-05T11:23:00-03:00",
+     "mas_barato": {
+      "aerolinea": "AR",
+      "millas": 199600,
+      "escalas": 0
+     },
      "directos": [
       {
        "aerolinea": "AR",
-       "millas": 199600
+       "vuelo": "AR1304",
+       "millas": 199600,
+       "millas_sin_club": 217000,
+       "sale": "08:00",
+       "llega": "16:15",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1302",
+       "millas": 305200,
+       "millas_sin_club": 332000,
+       "sale": "22:45",
+       "llega": "07:00",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
       },
       {
        "aerolinea": "AA",
+       "vuelo": "AA900",
        "millas": 609300,
+       "millas_sin_club": 645000,
+       "sale": "20:45",
+       "llega": "05:10",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 565
+      },
+      {
+       "aerolinea": "AA",
        "vuelo": "AA908",
+       "millas": 609300,
+       "millas_sin_club": 645000,
        "sale": "22:20",
        "llega": "06:45",
-       "llega_dia": "+1"
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 565
       }
      ],
      "con_escala": [
       {
        "aerolinea": "OB",
+       "vuelo": "OB701+OB762",
        "millas": 244500,
-       "escalas": 1
+       "millas_sin_club": 266000,
+       "sale": "02:50",
+       "llega": "15:25",
+       "cabina": "Económica",
+       "asientos": 8,
+       "duracion_min": 815,
+       "escalas": 1,
+       "via": "Santa Cruz de La Sierra"
       },
       {
        "aerolinea": "AV",
+       "vuelo": "AV218+AV126",
        "millas": 273600,
-       "escalas": 1
+       "millas_sin_club": 304000,
+       "sale": "01:35",
+       "llega": "12:25",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 710,
+       "escalas": 1,
+       "via": "Bogotá"
+      },
+      {
+       "aerolinea": "CM",
+       "vuelo": "CM364+CM240",
+       "millas": 302700,
+       "millas_sin_club": 329000,
+       "sale": "09:04",
+       "llega": "19:39",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 695,
+       "escalas": 1,
+       "via": "Panamá"
       }
-     ]
+     ],
+     "vuelos_vistos": 29
     },
     "2027-05-15": {
+     "consultado": "2026-12-05T11:23:00-03:00",
+     "mas_barato": {
+      "aerolinea": "AR",
+      "millas": 199600,
+      "escalas": 0
+     },
      "directos": [
       {
        "aerolinea": "AR",
-       "millas": 199600
+       "vuelo": "AR1304",
+       "millas": 199600,
+       "millas_sin_club": 217000,
+       "sale": "08:00",
+       "llega": "16:15",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1302",
+       "millas": 270900,
+       "millas_sin_club": 295000,
+       "sale": "22:45",
+       "llega": "07:00",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
       },
       {
        "aerolinea": "AA",
-       "millas": 326900,
        "vuelo": "AA908",
+       "millas": 435800,
+       "millas_sin_club": 460000,
        "sale": "22:20",
        "llega": "06:45",
-       "llega_dia": "+1"
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 6,
+       "duracion_min": 565
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA900",
+       "millas": 609300,
+       "millas_sin_club": 645000,
+       "sale": "20:45",
+       "llega": "05:10",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 565
       }
      ],
      "con_escala": [
       {
        "aerolinea": "AV",
-       "millas": 107200,
-       "escalas": 1
+       "vuelo": "AV218+AV126",
+       "millas": 273600,
+       "millas_sin_club": 304000,
+       "sale": "01:35",
+       "llega": "12:25",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 710,
+       "escalas": 1,
+       "via": "Bogotá"
       },
       {
        "aerolinea": "CM",
+       "vuelo": "CM653+CM441",
        "millas": 302700,
-       "escalas": 1
+       "millas_sin_club": 329000,
+       "sale": "10:45",
+       "llega": "22:39",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 774,
+       "escalas": 1,
+       "via": "Panamá"
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA954+AA2017",
+       "millas": 860700,
+       "millas_sin_club": 910000,
+       "sale": "21:10",
+       "llega": "11:53",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 943,
+       "escalas": 1,
+       "via": "Nueva York"
       }
-     ]
+     ],
+     "vuelos_vistos": 29
     },
     "2027-05-16": {
+     "consultado": "2026-12-05T11:23:00-03:00",
+     "mas_barato": {
+      "aerolinea": "AR",
+      "millas": 199600,
+      "escalas": 0
+     },
      "directos": [
       {
        "aerolinea": "AR",
-       "millas": 199600
+       "vuelo": "AR1304",
+       "millas": 199600,
+       "millas_sin_club": 217000,
+       "sale": "08:00",
+       "llega": "16:15",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1302",
+       "millas": 222000,
+       "millas_sin_club": 242000,
+       "sale": "22:45",
+       "llega": "07:00",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 5,
+       "duracion_min": 555
       },
       {
        "aerolinea": "AA",
-       "millas": 326900,
        "vuelo": "AA908",
+       "millas": 435800,
+       "millas_sin_club": 460000,
        "sale": "22:20",
        "llega": "06:45",
-       "llega_dia": "+1"
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 565
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA900",
+       "millas": 609300,
+       "millas_sin_club": 645000,
+       "sale": "20:45",
+       "llega": "05:10",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 565
       }
      ],
      "con_escala": [
       {
        "aerolinea": "OB",
+       "vuelo": "OB709+OB766",
        "millas": 244500,
-       "escalas": 1
+       "millas_sin_club": 266000,
+       "sale": "14:55",
+       "llega": "06:25",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 990,
+       "escalas": 1,
+       "via": "Santa Cruz de La Sierra"
       },
       {
        "aerolinea": "AV",
+       "vuelo": "AV218+AV126",
        "millas": 273600,
-       "escalas": 1
+       "millas_sin_club": 304000,
+       "sale": "01:35",
+       "llega": "12:25",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 710,
+       "escalas": 1,
+       "via": "Bogotá"
+      },
+      {
+       "aerolinea": "CM",
+       "vuelo": "CM653+CM441",
+       "millas": 302700,
+       "millas_sin_club": 329000,
+       "sale": "10:45",
+       "llega": "22:39",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 774,
+       "escalas": 1,
+       "via": "Panamá"
       }
-     ]
+     ],
+     "vuelos_vistos": 32
     },
     "2027-05-17": {
+     "consultado": "2026-12-05T11:23:00-03:00",
+     "mas_barato": {
+      "aerolinea": "AV",
+      "millas": 107200,
+      "escalas": 1
+     },
      "directos": [
       {
        "aerolinea": "AR",
-       "millas": 199600
+       "vuelo": "AR1304",
+       "millas": 199600,
+       "millas_sin_club": 217000,
+       "sale": "08:00",
+       "llega": "16:15",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1302",
+       "millas": 222000,
+       "millas_sin_club": 242000,
+       "sale": "22:45",
+       "llega": "07:00",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
       },
       {
        "aerolinea": "AA",
-       "millas": 326900,
+       "vuelo": "AA900",
+       "millas": 264900,
+       "millas_sin_club": 288000,
+       "sale": "20:45",
+       "llega": "05:10",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
+      },
+      {
+       "aerolinea": "AA",
        "vuelo": "AA908",
+       "millas": 264900,
+       "millas_sin_club": 288000,
        "sale": "22:20",
        "llega": "06:45",
-       "llega_dia": "+1"
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
       }
      ],
      "con_escala": [
       {
        "aerolinea": "AV",
+       "vuelo": "AV8396+AV8",
        "millas": 107200,
-       "escalas": 1
+       "millas_sin_club": 115000,
+       "sale": "16:50",
+       "llega": "03:45",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 6,
+       "duracion_min": 715,
+       "escalas": 1,
+       "via": "Bogotá"
       },
       {
        "aerolinea": "OB",
+       "vuelo": "OB709+OB766",
        "millas": 244500,
-       "escalas": 1
+       "millas_sin_club": 266000,
+       "sale": "14:55",
+       "llega": "06:25",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 990,
+       "escalas": 1,
+       "via": "Santa Cruz de La Sierra"
+      },
+      {
+       "aerolinea": "CM",
+       "vuelo": "CM364+CM240",
+       "millas": 302700,
+       "millas_sin_club": 329000,
+       "sale": "09:04",
+       "llega": "19:39",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 695,
+       "escalas": 1,
+       "via": "Panamá"
       }
-     ]
+     ],
+     "vuelos_vistos": 32
     },
     "2027-05-18": {
+     "consultado": "2026-12-05T11:23:00-03:00",
+     "mas_barato": {
+      "aerolinea": "AV",
+      "millas": 107200,
+      "escalas": 1
+     },
      "directos": [
       {
-       "aerolinea": "AA",
-       "millas": 215700,
-       "vuelo": "AA908",
-       "sale": "22:20",
-       "llega": "06:45",
-       "llega_dia": "+1"
+       "aerolinea": "AR",
+       "vuelo": "AR1302",
+       "millas": 222000,
+       "millas_sin_club": 242000,
+       "sale": "22:45",
+       "llega": "07:00",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
       },
       {
-       "aerolinea": "AR",
-       "millas": 222000
+       "aerolinea": "AA",
+       "vuelo": "AA900",
+       "millas": 264900,
+       "millas_sin_club": 288000,
+       "sale": "20:45",
+       "llega": "05:10",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA908",
+       "millas": 264900,
+       "millas_sin_club": 288000,
+       "sale": "22:20",
+       "llega": "06:45",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
       }
      ],
      "con_escala": [
       {
        "aerolinea": "AV",
+       "vuelo": "AV8396+AV8",
        "millas": 107200,
-       "escalas": 1
+       "millas_sin_club": 115000,
+       "sale": "16:50",
+       "llega": "03:45",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 715,
+       "escalas": 1,
+       "via": "Bogotá"
       },
       {
        "aerolinea": "CM",
+       "vuelo": "CM364+CM240",
        "millas": 302700,
-       "escalas": 1
+       "millas_sin_club": 329000,
+       "sale": "09:04",
+       "llega": "19:39",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 695,
+       "escalas": 1,
+       "via": "Panamá"
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA954+AA2017",
+       "millas": 860700,
+       "millas_sin_club": 910000,
+       "sale": "21:10",
+       "llega": "11:53",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 943,
+       "escalas": 1,
+       "via": "Nueva York"
       }
-     ]
+     ],
+     "vuelos_vistos": 33
     },
     "2027-05-19": {
+     "consultado": "2026-12-05T11:23:00-03:00",
+     "mas_barato": {
+      "aerolinea": "AR",
+      "millas": 199600,
+      "escalas": 0
+     },
      "directos": [
       {
+       "aerolinea": "AR",
+       "vuelo": "AR1302",
+       "millas": 199600,
+       "millas_sin_club": 217000,
+       "sale": "22:45",
+       "llega": "07:00",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
        "aerolinea": "AA",
-       "millas": 194900,
        "vuelo": "AA908",
+       "millas": 264900,
+       "millas_sin_club": 288000,
        "sale": "22:20",
        "llega": "06:45",
        "llega_dia": "+1",
-       "cabina": "Premium Economy",
-       "asientos": 4
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
       },
       {
-       "aerolinea": "AR",
-       "millas": 199600
+       "aerolinea": "AA",
+       "vuelo": "AA900",
+       "millas": 435800,
+       "millas_sin_club": 460000,
+       "sale": "20:45",
+       "llega": "05:10",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 565
       }
      ],
      "con_escala": [
       {
        "aerolinea": "AV",
-       "millas": 107200,
-       "escalas": 1
+       "vuelo": "AV218+AV126",
+       "millas": 273600,
+       "millas_sin_club": 304000,
+       "sale": "01:35",
+       "llega": "12:25",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 710,
+       "escalas": 1,
+       "via": "Bogotá"
+      },
+      {
+       "aerolinea": "CM",
+       "vuelo": "CM364+CM240",
+       "millas": 302700,
+       "millas_sin_club": 329000,
+       "sale": "09:04",
+       "llega": "19:39",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 695,
+       "escalas": 1,
+       "via": "Panamá"
       },
       {
        "aerolinea": "OB",
-       "millas": 244500,
-       "escalas": 1
+       "vuelo": "OB709+OB766",
+       "millas": 322400,
+       "millas_sin_club": 351000,
+       "sale": "14:55",
+       "llega": "06:25",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 990,
+       "escalas": 1,
+       "via": "Santa Cruz de La Sierra"
       }
-     ]
+     ],
+     "vuelos_vistos": 30
     },
     "2027-05-20": {
+     "consultado": "2026-12-05T11:23:00-03:00",
+     "mas_barato": {
+      "aerolinea": "AR",
+      "millas": 199600,
+      "escalas": 0
+     },
      "directos": [
       {
        "aerolinea": "AR",
-       "millas": 199600
+       "vuelo": "AR1304",
+       "millas": 199600,
+       "millas_sin_club": 217000,
+       "sale": "08:00",
+       "llega": "16:15",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
       },
       {
        "aerolinea": "AA",
-       "millas": 326900,
        "vuelo": "AA908",
-       "sale": "22:20",
-       "llega": "06:45",
-       "llega_dia": "+1"
-      }
-     ],
-     "con_escala": [
-      {
-       "aerolinea": "AV",
-       "millas": 107200,
-       "escalas": 1
-      },
-      {
-       "aerolinea": "OB",
-       "millas": 244500,
-       "escalas": 1
-      }
-     ]
-    },
-    "2027-05-21": {
-     "directos": [
-      {
-       "aerolinea": "AR",
-       "millas": 199600
-      },
-      {
-       "aerolinea": "AA",
-       "millas": 326900,
-       "vuelo": "AA908",
-       "sale": "22:20",
-       "llega": "06:45",
-       "llega_dia": "+1"
-      }
-     ],
-     "con_escala": [
-      {
-       "aerolinea": "OB",
-       "millas": 244500,
-       "escalas": 1
-      },
-      {
-       "aerolinea": "AV",
-       "millas": 273600,
-       "escalas": 1
-      }
-     ]
-    },
-    "2027-05-22": {
-     "directos": [
-      {
-       "aerolinea": "AR",
-       "millas": 222000
-      },
-      {
-       "aerolinea": "AA",
-       "millas": 326900,
-       "vuelo": "AA908",
-       "sale": "22:20",
-       "llega": "06:45",
-       "llega_dia": "+1"
-      }
-     ],
-     "con_escala": [
-      {
-       "aerolinea": "AV",
-       "millas": 273600,
-       "escalas": 1
-      },
-      {
-       "aerolinea": "CM",
-       "millas": 302700,
-       "escalas": 1
-      }
-     ]
-    },
-    "2027-05-23": {
-     "directos": [
-      {
-       "aerolinea": "AA",
-       "millas": 215700,
-       "vuelo": "AA908",
-       "sale": "22:20",
-       "llega": "06:45",
-       "llega_dia": "+1"
-      },
-      {
-       "aerolinea": "AR",
-       "millas": 222000
-      }
-     ],
-     "con_escala": [
-      {
-       "aerolinea": "AV",
-       "millas": 107200,
-       "escalas": 1
-      },
-      {
-       "aerolinea": "OB",
-       "millas": 244500,
-       "escalas": 1
-      }
-     ]
-    },
-    "2027-05-24": {
-     "directos": [
-      {
-       "aerolinea": "AR",
-       "millas": 199600
-      },
-      {
-       "aerolinea": "AA",
-       "millas": 215700,
-       "vuelo": "AA908",
-       "sale": "22:20",
-       "llega": "06:45",
-       "llega_dia": "+1"
-      }
-     ],
-     "con_escala": [
-      {
-       "aerolinea": "AV",
-       "millas": 107200,
-       "escalas": 1
-      },
-      {
-       "aerolinea": "OB",
-       "millas": 244500,
-       "escalas": 1
-      }
-     ]
-    },
-    "2027-05-25": {
-     "directos": [
-      {
-       "aerolinea": "AR",
-       "millas": 199600
-      },
-      {
-       "aerolinea": "AA",
-       "millas": 215700,
-       "vuelo": "AA908",
-       "sale": "22:20",
-       "llega": "06:45",
-       "llega_dia": "+1"
-      }
-     ],
-     "con_escala": [
-      {
-       "aerolinea": "AV",
-       "millas": 107200,
-       "escalas": 1
-      },
-      {
-       "aerolinea": "CM",
-       "millas": 302700,
-       "escalas": 1
-      }
-     ]
-    },
-    "2027-05-26": {
-     "directos": [
-      {
-       "aerolinea": "AA",
-       "millas": 194900,
-       "vuelo": "AA908",
+       "millas": 264900,
+       "millas_sin_club": 288000,
        "sale": "22:20",
        "llega": "06:45",
        "llega_dia": "+1",
-       "cabina": "Premium Economy",
-       "asientos": 3
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
       },
       {
        "aerolinea": "AR",
-       "millas": 222000
+       "vuelo": "AR1302",
+       "millas": 270900,
+       "millas_sin_club": 295000,
+       "sale": "22:45",
+       "llega": "07:00",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA900",
+       "millas": 435800,
+       "millas_sin_club": 460000,
+       "sale": "20:45",
+       "llega": "05:10",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 565
       }
      ],
      "con_escala": [
       {
        "aerolinea": "AV",
-       "millas": 107200,
-       "escalas": 1
+       "vuelo": "AV218+AV126",
+       "millas": 273600,
+       "millas_sin_club": 304000,
+       "sale": "01:35",
+       "llega": "12:25",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 710,
+       "escalas": 1,
+       "via": "Bogotá"
+      },
+      {
+       "aerolinea": "CM",
+       "vuelo": "CM364+CM240",
+       "millas": 302700,
+       "millas_sin_club": 329000,
+       "sale": "09:04",
+       "llega": "19:39",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 695,
+       "escalas": 1,
+       "via": "Panamá"
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA954+AA2017",
+       "millas": 860700,
+       "millas_sin_club": 910000,
+       "sale": "21:10",
+       "llega": "11:53",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 943,
+       "escalas": 1,
+       "via": "Nueva York"
+      }
+     ],
+     "vuelos_vistos": 31
+    },
+    "2027-05-21": {
+     "consultado": "2026-12-05T11:23:00-03:00",
+     "mas_barato": {
+      "aerolinea": "AR",
+      "millas": 199600,
+      "escalas": 0
+     },
+     "directos": [
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1304",
+       "millas": 199600,
+       "millas_sin_club": 217000,
+       "sale": "08:00",
+       "llega": "16:15",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1302",
+       "millas": 305200,
+       "millas_sin_club": 332000,
+       "sale": "22:45",
+       "llega": "07:00",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA900",
+       "millas": 435800,
+       "millas_sin_club": 460000,
+       "sale": "20:45",
+       "llega": "05:10",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 565
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA908",
+       "millas": 435800,
+       "millas_sin_club": 460000,
+       "sale": "22:20",
+       "llega": "06:45",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 565
+      }
+     ],
+     "con_escala": [
+      {
+       "aerolinea": "AV",
+       "vuelo": "AV218+AV126",
+       "millas": 273600,
+       "millas_sin_club": 304000,
+       "sale": "01:35",
+       "llega": "12:25",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 710,
+       "escalas": 1,
+       "via": "Bogotá"
+      },
+      {
+       "aerolinea": "CM",
+       "vuelo": "CM364+CM240",
+       "millas": 302700,
+       "millas_sin_club": 329000,
+       "sale": "09:04",
+       "llega": "19:39",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 695,
+       "escalas": 1,
+       "via": "Panamá"
       },
       {
        "aerolinea": "OB",
-       "millas": 244500,
-       "escalas": 1
+       "vuelo": "OB701+OB762",
+       "millas": 322400,
+       "millas_sin_club": 351000,
+       "sale": "02:50",
+       "llega": "15:25",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 815,
+       "escalas": 1,
+       "via": "Santa Cruz de La Sierra"
       }
-     ]
+     ],
+     "vuelos_vistos": 27
+    },
+    "2027-05-22": {
+     "consultado": "2026-12-05T11:23:00-03:00",
+     "mas_barato": {
+      "aerolinea": "AR",
+      "millas": 222000,
+      "escalas": 0
+     },
+     "directos": [
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1304",
+       "millas": 222000,
+       "millas_sin_club": 242000,
+       "sale": "08:00",
+       "llega": "16:15",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1302",
+       "millas": 247200,
+       "millas_sin_club": 269000,
+       "sale": "22:45",
+       "llega": "07:00",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA900",
+       "millas": 264900,
+       "millas_sin_club": 288000,
+       "sale": "20:45",
+       "llega": "05:10",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA908",
+       "millas": 264900,
+       "millas_sin_club": 288000,
+       "sale": "22:20",
+       "llega": "06:45",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
+      }
+     ],
+     "con_escala": [
+      {
+       "aerolinea": "AV",
+       "vuelo": "AV88+AV6",
+       "millas": 273600,
+       "millas_sin_club": 304000,
+       "sale": "07:10",
+       "llega": "23:30",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 1040,
+       "escalas": 1,
+       "via": "Bogotá"
+      },
+      {
+       "aerolinea": "CM",
+       "vuelo": "CM653+CM441",
+       "millas": 302700,
+       "millas_sin_club": 329000,
+       "sale": "10:45",
+       "llega": "22:39",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 774,
+       "escalas": 1,
+       "via": "Panamá"
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA954+AA2017",
+       "millas": 860700,
+       "millas_sin_club": 910000,
+       "sale": "21:10",
+       "llega": "11:53",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 943,
+       "escalas": 1,
+       "via": "Nueva York"
+      }
+     ],
+     "vuelos_vistos": 33
+    },
+    "2027-05-23": {
+     "consultado": "2026-12-05T11:23:00-03:00",
+     "mas_barato": {
+      "aerolinea": "AV",
+      "millas": 107200,
+      "escalas": 1
+     },
+     "directos": [
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1304",
+       "millas": 222000,
+       "millas_sin_club": 242000,
+       "sale": "08:00",
+       "llega": "16:15",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1302",
+       "millas": 222000,
+       "millas_sin_club": 242000,
+       "sale": "22:45",
+       "llega": "07:00",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA900",
+       "millas": 264900,
+       "millas_sin_club": 288000,
+       "sale": "20:45",
+       "llega": "05:10",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA908",
+       "millas": 264900,
+       "millas_sin_club": 288000,
+       "sale": "22:20",
+       "llega": "06:45",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
+      }
+     ],
+     "con_escala": [
+      {
+       "aerolinea": "AV",
+       "vuelo": "AV8396+AV8",
+       "millas": 107200,
+       "millas_sin_club": 115000,
+       "sale": "16:50",
+       "llega": "03:45",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 8,
+       "duracion_min": 715,
+       "escalas": 1,
+       "via": "Bogotá"
+      },
+      {
+       "aerolinea": "OB",
+       "vuelo": "OB709+OB766",
+       "millas": 244500,
+       "millas_sin_club": 266000,
+       "sale": "14:55",
+       "llega": "06:25",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 990,
+       "escalas": 1,
+       "via": "Santa Cruz de La Sierra"
+      },
+      {
+       "aerolinea": "CM",
+       "vuelo": "CM653+CM441",
+       "millas": 302700,
+       "millas_sin_club": 329000,
+       "sale": "10:45",
+       "llega": "22:39",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 774,
+       "escalas": 1,
+       "via": "Panamá"
+      }
+     ],
+     "vuelos_vistos": 34
+    },
+    "2027-05-24": {
+     "consultado": "2026-12-05T11:23:00-03:00",
+     "mas_barato": {
+      "aerolinea": "AV",
+      "millas": 107200,
+      "escalas": 1
+     },
+     "directos": [
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1304",
+       "millas": 199600,
+       "millas_sin_club": 217000,
+       "sale": "08:00",
+       "llega": "16:15",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1302",
+       "millas": 222000,
+       "millas_sin_club": 242000,
+       "sale": "22:45",
+       "llega": "07:00",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA900",
+       "millas": 264900,
+       "millas_sin_club": 288000,
+       "sale": "20:45",
+       "llega": "05:10",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA908",
+       "millas": 264900,
+       "millas_sin_club": 288000,
+       "sale": "22:20",
+       "llega": "06:45",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
+      }
+     ],
+     "con_escala": [
+      {
+       "aerolinea": "AV",
+       "vuelo": "AV88+AV4",
+       "millas": 107200,
+       "millas_sin_club": 115000,
+       "sale": "07:10",
+       "llega": "18:05",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 715,
+       "escalas": 1,
+       "via": "Bogotá"
+      },
+      {
+       "aerolinea": "OB",
+       "vuelo": "OB709+OB766",
+       "millas": 244500,
+       "millas_sin_club": 266000,
+       "sale": "14:55",
+       "llega": "06:25",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 990,
+       "escalas": 1,
+       "via": "Santa Cruz de La Sierra"
+      },
+      {
+       "aerolinea": "CM",
+       "vuelo": "CM364+CM240",
+       "millas": 302700,
+       "millas_sin_club": 329000,
+       "sale": "09:04",
+       "llega": "19:39",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 695,
+       "escalas": 1,
+       "via": "Panamá"
+      }
+     ],
+     "vuelos_vistos": 32
+    },
+    "2027-05-25": {
+     "consultado": "2026-12-05T11:23:00-03:00",
+     "mas_barato": {
+      "aerolinea": "AV",
+      "millas": 107200,
+      "escalas": 1
+     },
+     "directos": [
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1302",
+       "millas": 199600,
+       "millas_sin_club": 217000,
+       "sale": "22:45",
+       "llega": "07:00",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA900",
+       "millas": 264900,
+       "millas_sin_club": 288000,
+       "sale": "20:45",
+       "llega": "05:10",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA908",
+       "millas": 264900,
+       "millas_sin_club": 288000,
+       "sale": "22:20",
+       "llega": "06:45",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
+      }
+     ],
+     "con_escala": [
+      {
+       "aerolinea": "AV",
+       "vuelo": "AV8396+AV8",
+       "millas": 107200,
+       "millas_sin_club": 115000,
+       "sale": "16:50",
+       "llega": "03:45",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 8,
+       "duracion_min": 715,
+       "escalas": 1,
+       "via": "Bogotá"
+      },
+      {
+       "aerolinea": "CM",
+       "vuelo": "CM364+CM240",
+       "millas": 302700,
+       "millas_sin_club": 329000,
+       "sale": "09:04",
+       "llega": "19:39",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 695,
+       "escalas": 1,
+       "via": "Panamá"
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA954+AA2017",
+       "millas": 860700,
+       "millas_sin_club": 910000,
+       "sale": "21:10",
+       "llega": "11:53",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 943,
+       "escalas": 1,
+       "via": "Nueva York"
+      }
+     ],
+     "vuelos_vistos": 40
+    },
+    "2027-05-26": {
+     "consultado": "2026-12-05T11:23:00-03:00",
+     "mas_barato": {
+      "aerolinea": "AV",
+      "millas": 107200,
+      "escalas": 1
+     },
+     "directos": [
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1302",
+       "millas": 222000,
+       "millas_sin_club": 242000,
+       "sale": "22:45",
+       "llega": "07:00",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA900",
+       "millas": 264900,
+       "millas_sin_club": 288000,
+       "sale": "20:45",
+       "llega": "05:10",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA908",
+       "millas": 264900,
+       "millas_sin_club": 288000,
+       "sale": "22:20",
+       "llega": "06:45",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
+      }
+     ],
+     "con_escala": [
+      {
+       "aerolinea": "AV",
+       "vuelo": "AV88+AV4",
+       "millas": 107200,
+       "millas_sin_club": 115000,
+       "sale": "07:10",
+       "llega": "18:05",
+       "cabina": "Económica",
+       "asientos": 6,
+       "duracion_min": 715,
+       "escalas": 1,
+       "via": "Bogotá"
+      },
+      {
+       "aerolinea": "OB",
+       "vuelo": "OB709+OB766",
+       "millas": 244500,
+       "millas_sin_club": 266000,
+       "sale": "14:55",
+       "llega": "06:25",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 8,
+       "duracion_min": 990,
+       "escalas": 1,
+       "via": "Santa Cruz de La Sierra"
+      },
+      {
+       "aerolinea": "CM",
+       "vuelo": "CM364+CM240",
+       "millas": 302700,
+       "millas_sin_club": 329000,
+       "sale": "09:04",
+       "llega": "19:39",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 695,
+       "escalas": 1,
+       "via": "Panamá"
+      }
+     ],
+     "vuelos_vistos": 35
     },
     "2027-05-27": {
+     "consultado": "2026-12-05T11:23:00-03:00",
+     "mas_barato": {
+      "aerolinea": "AV",
+      "millas": 107200,
+      "escalas": 1
+     },
      "directos": [
       {
        "aerolinea": "AR",
-       "millas": 199600
+       "vuelo": "AR1304",
+       "millas": 199600,
+       "millas_sin_club": 217000,
+       "sale": "08:00",
+       "llega": "16:15",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1302",
+       "millas": 222000,
+       "millas_sin_club": 242000,
+       "sale": "22:45",
+       "llega": "07:00",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
       },
       {
        "aerolinea": "AA",
-       "millas": 215700,
+       "vuelo": "AA900",
+       "millas": 264900,
+       "millas_sin_club": 288000,
+       "sale": "20:45",
+       "llega": "05:10",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
+      },
+      {
+       "aerolinea": "AA",
        "vuelo": "AA908",
+       "millas": 264900,
+       "millas_sin_club": 288000,
        "sale": "22:20",
        "llega": "06:45",
-       "llega_dia": "+1"
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
       }
      ],
      "con_escala": [
       {
        "aerolinea": "AV",
+       "vuelo": "AV88+AV4",
        "millas": 107200,
-       "escalas": 1
+       "millas_sin_club": 115000,
+       "sale": "07:10",
+       "llega": "18:05",
+       "cabina": "Económica",
+       "asientos": 8,
+       "duracion_min": 715,
+       "escalas": 1,
+       "via": "Bogotá"
       },
       {
        "aerolinea": "OB",
+       "vuelo": "OB709+OB762",
        "millas": 244500,
-       "escalas": 1
+       "millas_sin_club": 266000,
+       "sale": "14:55",
+       "llega": "15:25",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 1530,
+       "escalas": 1,
+       "via": "Santa Cruz de La Sierra"
+      },
+      {
+       "aerolinea": "CM",
+       "vuelo": "CM364+CM240",
+       "millas": 302700,
+       "millas_sin_club": 329000,
+       "sale": "09:04",
+       "llega": "19:39",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 695,
+       "escalas": 1,
+       "via": "Panamá"
       }
-     ]
+     ],
+     "vuelos_vistos": 40
     },
     "2027-05-28": {
+     "consultado": "2026-12-05T11:23:00-03:00",
+     "mas_barato": {
+      "aerolinea": "AV",
+      "millas": 107200,
+      "escalas": 1
+     },
      "directos": [
       {
        "aerolinea": "AR",
-       "millas": 199600
+       "vuelo": "AR1304",
+       "millas": 199600,
+       "millas_sin_club": 217000,
+       "sale": "08:00",
+       "llega": "16:15",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1302",
+       "millas": 222000,
+       "millas_sin_club": 242000,
+       "sale": "22:45",
+       "llega": "07:00",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
       },
       {
        "aerolinea": "AA",
-       "millas": 215700,
        "vuelo": "AA908",
+       "millas": 264900,
+       "millas_sin_club": 288000,
        "sale": "22:20",
        "llega": "06:45",
-       "llega_dia": "+1"
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA900",
+       "millas": 435800,
+       "millas_sin_club": 460000,
+       "sale": "20:45",
+       "llega": "05:10",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 565
       }
      ],
      "con_escala": [
       {
        "aerolinea": "AV",
+       "vuelo": "AV88+AV4",
        "millas": 107200,
-       "escalas": 1
+       "millas_sin_club": 115000,
+       "sale": "07:10",
+       "llega": "18:05",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 715,
+       "escalas": 1,
+       "via": "Bogotá"
       },
       {
        "aerolinea": "OB",
+       "vuelo": "OB701+OB762",
        "millas": 244500,
-       "escalas": 1
+       "millas_sin_club": 266000,
+       "sale": "02:50",
+       "llega": "15:25",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 815,
+       "escalas": 1,
+       "via": "Santa Cruz de La Sierra"
+      },
+      {
+       "aerolinea": "CM",
+       "vuelo": "CM364+CM240",
+       "millas": 302700,
+       "millas_sin_club": 329000,
+       "sale": "09:04",
+       "llega": "19:39",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 695,
+       "escalas": 1,
+       "via": "Panamá"
       }
-     ]
+     ],
+     "vuelos_vistos": 37
     },
     "2027-05-29": {
+     "consultado": "2026-12-05T11:23:00-03:00",
+     "mas_barato": {
+      "aerolinea": "AV",
+      "millas": 107200,
+      "escalas": 1
+     },
      "directos": [
       {
-       "aerolinea": "AA",
-       "millas": 215700,
-       "vuelo": "AA908",
-       "sale": "22:20",
-       "llega": "06:45",
-       "llega_dia": "+1"
+       "aerolinea": "AR",
+       "vuelo": "AR1304",
+       "millas": 222000,
+       "millas_sin_club": 242000,
+       "sale": "08:00",
+       "llega": "16:15",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
       },
       {
        "aerolinea": "AR",
-       "millas": 222000
+       "vuelo": "AR1302",
+       "millas": 247200,
+       "millas_sin_club": 269000,
+       "sale": "22:45",
+       "llega": "07:00",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA900",
+       "millas": 264900,
+       "millas_sin_club": 288000,
+       "sale": "20:45",
+       "llega": "05:10",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA908",
+       "millas": 264900,
+       "millas_sin_club": 288000,
+       "sale": "22:20",
+       "llega": "06:45",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
       }
      ],
      "con_escala": [
       {
        "aerolinea": "AV",
+       "vuelo": "AV8396+AV8",
        "millas": 107200,
-       "escalas": 1
+       "millas_sin_club": 115000,
+       "sale": "16:50",
+       "llega": "03:45",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 715,
+       "escalas": 1,
+       "via": "Bogotá"
       },
       {
        "aerolinea": "CM",
+       "vuelo": "CM653+CM441",
        "millas": 302700,
-       "escalas": 1
+       "millas_sin_club": 329000,
+       "sale": "10:45",
+       "llega": "22:39",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 774,
+       "escalas": 1,
+       "via": "Panamá"
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA954+AA683",
+       "millas": 860700,
+       "millas_sin_club": 910000,
+       "sale": "21:10",
+       "llega": "14:42",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 1112,
+       "escalas": 1,
+       "via": "Nueva York"
       }
-     ]
+     ],
+     "vuelos_vistos": 37
     },
     "2027-05-30": {
+     "consultado": "2026-12-05T11:23:00-03:00",
+     "mas_barato": {
+      "aerolinea": "AV",
+      "millas": 107200,
+      "escalas": 1
+     },
      "directos": [
       {
        "aerolinea": "AR",
-       "millas": 199600
+       "vuelo": "AR1304",
+       "millas": 199600,
+       "millas_sin_club": 217000,
+       "sale": "08:00",
+       "llega": "16:15",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1302",
+       "millas": 199600,
+       "millas_sin_club": 217000,
+       "sale": "22:45",
+       "llega": "07:00",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
       },
       {
        "aerolinea": "AA",
-       "millas": 215700,
+       "vuelo": "AA900",
+       "millas": 264900,
+       "millas_sin_club": 288000,
+       "sale": "20:45",
+       "llega": "05:10",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
+      },
+      {
+       "aerolinea": "AA",
        "vuelo": "AA908",
+       "millas": 264900,
+       "millas_sin_club": 288000,
        "sale": "22:20",
        "llega": "06:45",
-       "llega_dia": "+1"
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
       }
      ],
      "con_escala": [
       {
        "aerolinea": "AV",
+       "vuelo": "AV88+AV4",
        "millas": 107200,
-       "escalas": 1
-      },
-      {
-       "aerolinea": "OB",
-       "millas": 244500,
-       "escalas": 1
-      }
-     ]
-    },
-    "2027-05-31": {
-     "directos": [
-      {
-       "aerolinea": "AR",
-       "millas": 199600
-      },
-      {
-       "aerolinea": "AA",
-       "millas": 326900,
-       "vuelo": "AA908",
-       "sale": "22:20",
-       "llega": "06:45",
-       "llega_dia": "+1"
-      }
-     ],
-     "con_escala": [
-      {
-       "aerolinea": "AV",
-       "millas": 107200,
-       "escalas": 1
-      },
-      {
-       "aerolinea": "OB",
-       "millas": 244500,
-       "escalas": 1
-      }
-     ]
-    }
-   }
-  },
-  {
-   "id": "vuelta",
-   "origen": "MIA",
-   "destino": "EZE",
-   "dias": {
-    "2027-06-09": {
-     "directos": [
-      {
-       "aerolinea": "AR",
-       "millas": 245100
-      },
-      {
-       "aerolinea": "AA",
-       "millas": 261100
-      }
-     ],
-     "con_escala": [
-      {
-       "aerolinea": "AA",
-       "millas": 158000,
-       "escalas": 1
+       "millas_sin_club": 115000,
+       "sale": "07:10",
+       "llega": "18:05",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 715,
+       "escalas": 1,
+       "via": "Bogotá"
       },
       {
        "aerolinea": "CM",
-       "millas": 351900,
-       "escalas": 1
+       "vuelo": "CM653+CM441",
+       "millas": 302700,
+       "millas_sin_club": 329000,
+       "sale": "10:45",
+       "llega": "22:39",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 774,
+       "escalas": 1,
+       "via": "Panamá"
+      },
+      {
+       "aerolinea": "OB",
+       "vuelo": "OB709+OB766",
+       "millas": 322400,
+       "millas_sin_club": 351000,
+       "sale": "14:55",
+       "llega": "06:25",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 990,
+       "escalas": 1,
+       "via": "Santa Cruz de La Sierra"
       }
-     ]
+     ],
+     "vuelos_vistos": 38
+    },
+    "2027-05-31": {
+     "consultado": "2026-12-05T11:23:00-03:00",
+     "mas_barato": {
+      "aerolinea": "AV",
+      "millas": 107200,
+      "escalas": 1
+     },
+     "directos": [
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1304",
+       "millas": 199600,
+       "millas_sin_club": 217000,
+       "sale": "08:00",
+       "llega": "16:15",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AR",
+       "vuelo": "AR1302",
+       "millas": 199600,
+       "millas_sin_club": 217000,
+       "sale": "22:45",
+       "llega": "07:00",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 7,
+       "duracion_min": 555
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA900",
+       "millas": 326900,
+       "millas_sin_club": 356000,
+       "sale": "20:45",
+       "llega": "05:10",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
+      },
+      {
+       "aerolinea": "AA",
+       "vuelo": "AA908",
+       "millas": 326900,
+       "millas_sin_club": 356000,
+       "sale": "22:20",
+       "llega": "06:45",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 565
+      }
+     ],
+     "con_escala": [
+      {
+       "aerolinea": "AV",
+       "vuelo": "AV88+AV4",
+       "millas": 107200,
+       "millas_sin_club": 115000,
+       "sale": "07:10",
+       "llega": "18:05",
+       "cabina": "Económica",
+       "asientos": 5,
+       "duracion_min": 715,
+       "escalas": 1,
+       "via": "Bogotá"
+      },
+      {
+       "aerolinea": "OB",
+       "vuelo": "OB709+OB766",
+       "millas": 244500,
+       "millas_sin_club": 266000,
+       "sale": "14:55",
+       "llega": "06:25",
+       "llega_dia": "+1",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 990,
+       "escalas": 1,
+       "via": "Santa Cruz de La Sierra"
+      },
+      {
+       "aerolinea": "CM",
+       "vuelo": "CM364+CM240",
+       "millas": 302700,
+       "millas_sin_club": 329000,
+       "sale": "09:04",
+       "llega": "19:39",
+       "cabina": "Económica",
+       "asientos": 9,
+       "duracion_min": 695,
+       "escalas": 1,
+       "via": "Panamá"
+      }
+     ],
+     "vuelos_vistos": 40
     }
    }
   }
@@ -928,30 +3033,107 @@
  "destacados": [
   {
    "tramo": "ida",
-   "fecha": "2027-05-19",
-   "aerolinea": "AA",
-   "vuelo": "AA908",
-   "cabina": "Premium Economy",
-   "sale": "22:20",
-   "llega": "06:45",
-   "llega_dia": "+1",
-   "millas": 194900,
-   "millas_sin_club": 210000,
-   "asientos": 4,
-   "texto": "Más barato que la económica del mismo vuelo (215.700) y con lugar justo para los cuatro."
+   "origen": "EZE",
+   "destino": "MIA",
+   "fecha": "2027-05-28",
+   "aerolinea": "AV",
+   "vuelo": "AV88+AV4",
+   "escalas": 1,
+   "via": "Bogotá",
+   "cabina": "Económica",
+   "sale": "07:10",
+   "llega": "18:05",
+   "millas": 107200,
+   "asientos": 9,
+   "duracion_min": 715,
+   "dias_mismo_precio": [
+    "2027-05-05",
+    "2027-05-11",
+    "2027-05-12",
+    "2027-05-17",
+    "2027-05-18",
+    "2027-05-23",
+    "2027-05-24",
+    "2027-05-25",
+    "2027-05-26",
+    "2027-05-27",
+    "2027-05-28",
+    "2027-05-29",
+    "2027-05-30",
+    "2027-05-31"
+   ],
+   "texto": "46 % menos que el directo más barato (199.600 por persona). Escala en Bogotá, 11 h 55 en total. Avianca tiene el mismo precio en otros 13 días, con distintos horarios."
   },
   {
    "tramo": "ida",
-   "fecha": "2027-05-26",
+   "origen": "EZE",
+   "destino": "MIA",
+   "fecha": "2027-05-06",
+   "aerolinea": "AR",
+   "vuelo": "AR1304",
+   "cabina": "Económica",
+   "sale": "08:00",
+   "llega": "16:15",
+   "millas": 199600,
+   "millas_sin_club": 217000,
+   "asientos": 7,
+   "dias_mismo_precio": [
+    "2027-05-06",
+    "2027-05-13",
+    "2027-05-14",
+    "2027-05-15",
+    "2027-05-16",
+    "2027-05-17",
+    "2027-05-19",
+    "2027-05-20",
+    "2027-05-21",
+    "2027-05-24",
+    "2027-05-25",
+    "2027-05-27",
+    "2027-05-28",
+    "2027-05-30",
+    "2027-05-31"
+   ],
+   "texto": "El directo más barato de Aerolíneas Argentinas en mayo con lugar para los 5. Mismo precio en otros 14 días del mes."
+  },
+  {
+   "tramo": "ida",
+   "origen": "EZE",
+   "destino": "MIA",
+   "fecha": "2027-05-03",
    "aerolinea": "AA",
-   "vuelo": "AA908",
-   "cabina": "Premium Economy",
-   "sale": "22:20",
-   "llega": "06:45",
+   "vuelo": "AA900",
+   "cabina": "Económica",
+   "sale": "20:45",
+   "llega": "05:10",
    "llega_dia": "+1",
-   "millas": 194900,
-   "asientos": 3,
-   "texto": "Mismo vuelo y precio, pero no alcanza para los cuatro."
+   "millas": 264900,
+   "millas_sin_club": 288000,
+   "asientos": 9,
+   "dias_mismo_precio": [
+    "2027-05-03",
+    "2027-05-04",
+    "2027-05-05",
+    "2027-05-06",
+    "2027-05-10",
+    "2027-05-11",
+    "2027-05-12",
+    "2027-05-13",
+    "2027-05-17",
+    "2027-05-18",
+    "2027-05-19",
+    "2027-05-20",
+    "2027-05-22",
+    "2027-05-23",
+    "2027-05-24",
+    "2027-05-25",
+    "2027-05-26",
+    "2027-05-27",
+    "2027-05-28",
+    "2027-05-29",
+    "2027-05-30"
+   ],
+   "texto": "El directo más barato de American en mayo con lugar para los 5. Mismo precio en otros 20 días del mes."
   }
  ]
 }

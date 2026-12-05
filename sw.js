@@ -5,7 +5,7 @@
    worker no instala y la PWA se queda con la versión vieja para siempre.
    v22 (4-dic-2026): la app vuelve a ser simple (index.html + nv.js + nv.css).
    La terminal 3D quedó en terminal-3d.html, fuera del cache. */
-const CACHE = 'nachovuela-v22';
+const CACHE = 'nachovuela-v23';
 const SHELL = [
   './', './index.html', './nv.css', './nv.js',
   './manifest.webmanifest', './assets/logo-mark.svg'

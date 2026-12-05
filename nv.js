@@ -25,7 +25,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const fmtN = n => Math.round(n).toLocaleString('es-AR');
 const fmtK = n => (n / 1000).toLocaleString('es-AR', {maximumFractionDigits: 1}) + 'k';
 const fmtUSD = n => 'US$ ' + Math.round(n).toLocaleString('es-AR');
-const aerol = c => AEROL[c] || c;
+const aerol = c => esc(AEROL[c] || c);
 const hoyISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
 const partes = iso => iso.split('-').map(Number);
 function fechaCorta(iso){ const [y,m,d] = partes(iso); const w = new Date(y,m-1,d).getDay(); return `${DOW[w]} ${d} ${MES[m-1]}`; }
@@ -44,9 +44,11 @@ const horas = iso => iso ? (Date.now() - new Date(iso).getTime()) / 36e5 : Infin
 /* ================= datos ================= */
 const S = { d: {}, view: 'viaje', sel: null };
 
-async function cargar(path){
-  try{ const r = await fetch(path, {cache: 'no-cache'}); if(!r.ok) return null; return await r.json(); }
-  catch(e){ return null; }
+async function cargar(path, intento = 1){
+  try{ const r = await fetch(path, {cache: 'no-cache'}); if(r.ok) return await r.json(); }
+  catch(e){}
+  if(intento < 2){ await new Promise(ok => setTimeout(ok, 800)); return cargar(path, intento + 1); }
+  return null;
 }
 async function cargarTodo(){
   const [latest, busq, meta, config, directos, efectivo] = await Promise.all([
@@ -55,6 +57,11 @@ async function cargarTodo(){
   S.d = {latest, busq, meta, config, directos, efectivo};
 }
 
+/* Quiénes viajan (engine/config.json → pasajeros). Los números son el TOTAL
+   del grupo. Los chicos de 2 a 11 ocupan asiento y en millas pagan como un
+   adulto; los bebés (menos de 2) van a upa: no ocupan asiento y pagan aparte
+   un porcentaje (BEBE_PCT, estimado: Smiles lo confirma recién al emitir). */
+const BEBE_PCT = 0.10;
 function pax(){
   const p = S.d.config?.pasajeros || {};
   const n = (v, d) => Number.isFinite(+v) ? Math.max(0, Math.round(+v)) : d;
@@ -62,11 +69,29 @@ function pax(){
 }
 function paxTxt(){
   const p = pax(); const b = [`${p.adultos} ${p.adultos === 1 ? 'adulto' : 'adultos'}`];
-  if(p.ninos) b.push(`${p.ninos} ${p.ninos === 1 ? 'chico' : 'chicos'}`);
+  if(p.ninos) b.push(`${p.ninos} ${p.ninos === 1 ? 'nena' : 'chicos'}`);
   if(p.bebes) b.push(`${p.bebes} ${p.bebes === 1 ? 'bebé' : 'bebés'}`);
   return b.length > 1 ? b.slice(0,-1).join(', ') + ' y ' + b.at(-1) : b[0];
 }
 const paxN = () => { const p = pax(); return p.adultos + p.ninos + p.bebes; };
+/* Asientos que hacen falta: los bebés van a upa. */
+const asientosN = () => { const p = pax(); return p.adultos + p.ninos; };
+/* Lo que sale el grupo entero a partir del precio por persona (por asiento). */
+function costoGrupo(porPersona){
+  const p = pax(), as = asientosN();
+  const bebe = p.bebes * Math.round(porPersona * BEBE_PCT);
+  return {asientos: as, bebes: p.bebes, base: porPersona * as, bebe, total: porPersona * as + bebe};
+}
+/* "5 asientos × 199.600 + la bebé ≈ 19.960" */
+function desgloseGrupo(porPersona){
+  const c = costoGrupo(porPersona), p = pax();
+  const quienes = `${p.adultos} ${p.adultos === 1 ? 'adulto' : 'adultos'}${p.ninos ? ` + ${p.ninos === 1 ? 'la nena' : p.ninos + ' chicos'}` : ''}`;
+  return `${c.asientos} ${c.asientos === 1 ? 'asiento' : 'asientos'} × ${fmtN(porPersona)} <small>(${quienes})</small>`
+    + (c.bebes ? ` + ${c.bebes === 1 ? 'la bebé' : c.bebes + ' bebés'} a upa ≈ ${fmtN(c.bebe)} <small>(${Math.round(BEBE_PCT * 100)} %, se confirma al emitir)</small>` : '');
+}
+/* Para cuántos asientos se buscó el relevamiento vuelo por vuelo. */
+const relevadoPara = () => S.d.directos?.asientos_necesarios || 1;
+const relevadoOk = () => relevadoPara() >= asientosN();
 /* Lo que te cuesta una milla en dólares (precio de compra en pesos / MEP). */
 const usdMilla = () => S.d.meta?.valor_milla_usd || S.d.busq?.valor_milla_usd || 0;
 
@@ -126,7 +151,29 @@ function tramo(fuente, origen, destino){
 }
 const directosDe = (o, d, iso) => tramo(S.d.directos, o, d)?.dias?.[iso] || null;
 const efectivoDe = (o, d, iso) => tramo(S.d.efectivo, o, d)?.dias?.[iso] || null;
-function minDirecto(x){ const v = (x?.directos || []).filter(y => y.millas); return v.length ? v.reduce((a, b) => a.millas <= b.millas ? a : b) : null; }
+/* Con asientos para todo el grupo (si el relevamiento dice cuántos quedaban). */
+const alcanza = y => !y.asientos || y.asientos >= asientosN();
+function minDirecto(x){ const v = (x?.directos || []).filter(y => y.millas && alcanza(y)); return v.length ? v.reduce((a, b) => a.millas <= b.millas ? a : b) : null; }
+/* El más barato del día con lugar para el grupo, directo o con escala. */
+function masBaratoDia(x){
+  if(!x) return null;
+  if(x.mas_barato?.millas) return x.mas_barato;
+  const v = [...(x.directos || []).map(y => ({...y, escalas: 0})), ...(x.con_escala || [])].filter(y => y.millas && alcanza(y));
+  return v.length ? v.reduce((a, b) => a.millas <= b.millas ? a : b) : null;
+}
+const abrevCabina = c => ({'Premium Economy': 'PE', 'Ejecutiva': 'J', 'Business': 'J', 'Primera': 'F'})[c] || c;
+/* "sale 22:20 → llega 06:45 (+1)" */
+const horario = x => x.sale ? esc(`${x.sale}→${x.llega}${x.llega_dia ? '+1' : ''}`) : '';
+/* 715 → "11 h 55" */
+const hmin = m => `${Math.floor(m / 60)} h${m % 60 ? ' ' + String(m % 60).padStart(2, '0') : ''}`;
+const buscadoTxt = () => relevadoPara() > 1 ? `buscado para ${relevadoPara()} asientos` : 'buscado para 1 persona';
+function asientosTxt(x){
+  if(!x.asientos) return '';
+  const n = asientosN(), a = +x.asientos;
+  return a < n ? ` <small class="warn">· ${a} asientos, no alcanza</small>`
+    : a === n ? ` <small class="warn">· ${a} asientos, justo</small>`
+    : ` <small>· ${a} asientos</small>`;
+}
 
 /* ================= selección ================= */
 function plan(){ return S.d.config?.plan || null; }
@@ -142,6 +189,8 @@ function leerSel(){
 }
 function guardarSel(){ try{ localStorage.setItem(SEL_KEY, JSON.stringify(S.sel)); }catch(e){} }
 function esPlan(){ const p = plan(), s = S.sel; return p && s.dest === p.destino && s.ap === p.ida?.destino && s.mes === p.ida?.mes && (s.vuelta || '') === (p.vuelta?.fecha || ''); }
+/* La vuelta del plan ya está comprada y es la que está elegida. */
+function vueltaComprada(){ const p = plan(), s = S.sel; return !!(p?.vuelta?.comprada && s.dest === p.destino && s.vuelta === p.vuelta.fecha); }
 /* Arreglar una selección que quedó apuntando a algo que ya no existe. */
 function sanear(){
   const ds = destinos(), s = S.sel;
@@ -205,15 +254,20 @@ function vistaViaje(){
   sanear();
   const s = S.sel, ds = destinos(), d = ds[s.dest];
   if(!d) return `<div class="card"><h2>Sin datos todavía</h2><p class="sub">El motor no publicó nada aún.</p></div>`;
+  const faltan = [!S.d.config && 'la configuración (quiénes viajan)', !S.d.directos && 'los vuelos relevados'].filter(Boolean);
+  const avisoCarga = faltan.length ? `<div class="nota">⚠ No pude cargar ${faltan.join(' ni ')}: los totales pueden estar mal. Recargá la página.</div>` : '';
   const p = plan();
   const I = ida(s.dest, s.ap, s.mes);
   const orig = I.origen || d.origen;
   const tramoDir = tramo(S.d.directos, orig, s.ap);
   const hayDirectosMes = !!tramoDir && Object.keys(tramoDir.dias || {}).some(k => k.startsWith(s.mes));
   if(s.modo === 'directo' && !hayDirectosMes) s.modo = 'barato';
+  // Si el mes está relevado vuelo por vuelo para el grupo, "Más barato" usa
+  // ese dato (solo vuelos con lugar para todos), no el calendario de 1 asiento.
+  const grupoMes = hayDirectosMes && relevadoOk() && relevadoPara() > 1;
 
   // celdas del calendario de ida
-  const dest = (S.d.directos?.destacados || []).filter(x => x.tramo === 'ida' && tramoDir && x.fecha.startsWith(s.mes));
+  const dest = (S.d.directos?.destacados || []).filter(x => x.tramo === 'ida' && tramoDir && x.fecha.startsWith(s.mes) && alcanza(x) && (!x.destino || x.destino === s.ap));
   const celdas = {};
   const [yy, mm] = partes(s.mes);
   for(let k = 1; k <= new Date(yy, mm, 0).getDate(); k++){
@@ -221,7 +275,13 @@ function vistaViaje(){
     const dir = directosDe(orig, s.ap, iso), md = minDirecto(dir);
     const star = dest.some(x => x.fecha === iso);
     if(s.modo === 'directo'){
-      celdas[iso] = {v: md?.millas, x: md ? md.aerolinea + (md.cabina === 'Premium Economy' ? ' · PE' : '') : '', star};
+      celdas[iso] = {v: md?.millas, x: md ? md.aerolinea + (md.cabina && md.cabina !== 'Económica' ? ' · ' + abrevCabina(md.cabina) : '') : '', star};
+    } else if(grupoMes && dir){
+      const mb = masBaratoDia(dir);
+      celdas[iso] = {v: mb?.millas, x: md ? (md.millas <= (mb?.millas || 0) ? `✈ ${md.aerolinea} directo` : `✈ ${fmtK(md.millas)}`) : '', star};
+    } else if(grupoMes){
+      // día sin relevar: queda el calendario de Smiles (precio para 1)
+      celdas[iso] = {v: I.m[iso], x: I.m[iso] ? 'para 1' : '', star};
     } else {
       celdas[iso] = {v: I.m[iso], x: md ? `✈ ${fmtK(md.millas)}` : '', star};
     }
@@ -235,7 +295,7 @@ function vistaViaje(){
 
   const cabecera = `<div class="card">
     <h2>${p && esPlan() ? esc(p.nombre) : `${esc(d.emoji)} ${esc(d.nombre)}`}</h2>
-    <p class="sub">${paxTxt()} · precios en millas <b>por persona</b>, solo ida · desde ${esc(orig)}</p>
+    <p class="sub">Viajan ${paxN()}: ${paxTxt()}${pax().bebes ? ` → <b>${asientosN()} asientos</b> (${pax().bebes === 1 ? 'la bebé va' : 'los bebés van'} a upa)` : ''} · precios en millas <b>por persona</b>, solo ida · desde ${esc(orig)}</p>
     ${p && esPlan() && p.nota ? `<div class="nota">${esc(p.nota)}</div>` : ''}
     <div class="ctrls">
       <label class="fld">Destino<select id="fDest">${selDest}</select></label>
@@ -248,8 +308,9 @@ function vistaViaje(){
 
   const destacados = dest.map(x => `<div class="destacado">
       <div class="destacado__ico">★</div>
-      <div><b>${fechaCorta(x.fecha)} · ${aerol(x.aerolinea)} directo ${esc(x.vuelo || '')} · ${fmtN(x.millas)} millas</b>
+      <div><b>${fechaCorta(x.fecha)} · ${aerol(x.aerolinea)} ${x.escalas ? `con escala${x.via ? ' en ' + esc(x.via) : ''}` : 'directo'} ${esc(x.vuelo || '')} · ${fmtN(x.millas)} millas c/u</b>
         <p>${esc(x.cabina || '')}${x.sale ? ` · sale ${x.sale}, llega ${x.llega}${x.llega_dia ? ' (día siguiente)' : ''}` : ''}${x.asientos ? ` · quedaban <b>${x.asientos}</b> asientos` : ''}. ${esc(x.texto || '')}</p>
+        ${relevadoOk() ? `<p>Para los ${paxN()}: <b>≈ ${fmtN(costoGrupo(x.millas).total)} millas</b> (≈ ${fmtUSD(costoGrupo(x.millas).total * usdMilla())}) + tasas.</p>` : `<p class="warn">Relevado para 1 persona: confirmá que haya ${asientosN()} lugares.</p>`}
         <p class="sello">relevado en Smiles ${hace(S.d.directos.generado)} — los asientos y el precio cambian, confirmalo antes</p></div>
       <a class="btn" href="${smilesIda(orig, s.ap, x.fecha)}" target="_blank" rel="noopener">Abrir en Smiles</a>
     </div>`).join('');
@@ -261,7 +322,9 @@ function vistaViaje(){
   const cal = `<div class="card">
     <div class="cal__head">
       <h3>Ida ${esc(orig)} → ${esc(s.ap)} · ${mesLargo(s.mes)}</h3>
-      <span class="sello ${viejo ? 'viejo' : ''}">calendario Smiles ${hace(I.gen)}</span>
+      ${grupoMes || s.modo === 'directo'
+        ? `<span class="sello ${horas(S.d.directos?.generado) > 48 ? 'viejo' : ''}">${buscadoTxt()} ${hace(S.d.directos?.generado)}</span>`
+        : `<span class="sello ${viejo ? 'viejo' : ''}">calendario Smiles ${hace(I.gen)}</span>`}
       <div class="seg" role="tablist">
         <button data-modo="barato" class="${s.modo === 'barato' ? 'on' : ''}">Más barato</button>
         <button data-modo="directo" class="${s.modo === 'directo' ? 'on' : ''}" ${hayDirectosMes ? '' : 'disabled title="Todavía no relevé los directos de este mes"'}>Solo directos</button>
@@ -270,12 +333,23 @@ function vistaViaje(){
     ${parcial}${sinDatos}
     ${calendario(s.mes, celdas, {sel: s.dia, marca: vta})}
     ${leyenda((hayDirectosMes && s.modo === 'barato' ? '<span>✈ = el directo más barato ese día</span>' : '') + (dest.length ? '<span>★ = destacado</span>' : '') + (vta ? '<span><i style="box-shadow:inset 0 0 0 2px var(--amber)"></i>tu vuelta</span>' : ''))}
-    <p class="sub" style="margin-top:10px">${s.modo === 'barato'
-      ? 'Es el precio más barato que Smiles tiene ese día, <b>muchas veces con escala</b>. Tocá un día para ver qué vuelos hay.'
-      : `Precio del vuelo <b>directo</b> más barato de cada día (relevado en Smiles ${hace(S.d.directos?.generado)}).`}</p>
+    <p class="sub" style="margin-top:10px">${s.modo === 'directo'
+      ? (relevadoOk()
+        ? `Precio por persona del vuelo <b>directo</b> más barato de cada día con lugar para ${asientosN()} (relevado en Smiles ${hace(S.d.directos?.generado)}).`
+        : `Precio del vuelo <b>directo</b> más barato de cada día, relevado <b>para 1 persona</b> ${hace(S.d.directos?.generado)}: puede no haber lugar para ${asientosN()}.`)
+      : grupoMes
+        ? `Lo más barato de cada día <b>con lugar para los ${asientosN()}</b>, directo o con escala, por persona. ${buscadoTxt()[0].toUpperCase() + buscadoTxt().slice(1)} en Smiles ${hace(S.d.directos?.generado)}. Tocá un día para ver los vuelos y el total.`
+        : `Es el precio más barato que Smiles tiene ese día <b>para 1 persona</b>, muchas veces con escala. Para ${asientosN()} asientos puede salir más o no haber lugar: abrí el día en Smiles para confirmarlo.`}</p>
   </div>`;
 
-  return cabecera + destacados + cal + (s.dia ? detalleDia(orig, I) : '') + vistaVuelta(orig, d);
+  return avisoCarga + cabecera + destacados + cal + (s.dia ? detalleDia(orig, I) : '') + vistaVuelta(orig, d);
+}
+
+function filaVuelo(x, conEscala){
+  const que = conEscala
+    ? `${aerol(x.aerolinea)} <small>con ${x.escalas} escala${x.escalas > 1 ? 's' : ''}${x.via ? ' en ' + esc(x.via) : ''}${x.sale ? ' · ' + horario(x) : ''}${x.duracion_min ? ' · ' + hmin(+x.duracion_min) : ''}</small>`
+    : `${aerol(x.aerolinea)} directo${x.vuelo ? ` <small>${esc(x.vuelo)}${x.sale ? ' · ' + horario(x) : ''}</small>` : ''}${x.cabina && x.cabina !== 'Económica' ? ` <small>· ${esc(x.cabina)}</small>` : ''}`;
+  return `<div class="fila"><span>${que}${asientosTxt(x)}</span><span>${fmtN(x.millas)}</span></div>`;
 }
 
 function detalleDia(orig, I){
@@ -285,50 +359,88 @@ function detalleDia(orig, I){
   const ef = efectivoDe(orig, s.ap, iso);
   const um = usdMilla();
   const md = minDirecto(dir);
-  const filasDir = (dir?.directos || []).map(x => `<div class="fila"><span>${aerol(x.aerolinea)} directo${x.vuelo ? ` <small>${esc(x.vuelo)} · ${x.sale}→${x.llega}${x.llega_dia ? '+1' : ''}</small>` : ''}${x.cabina ? ` <small>· ${esc(x.cabina)}</small>` : ''}${x.asientos ? ` <small>· ${x.asientos} asientos</small>` : ''}</span><span>${fmtN(x.millas)}</span></div>`).join('')
-    + (dir?.con_escala || []).map(x => `<div class="fila"><span>${aerol(x.aerolinea)} <small>con ${x.escalas} escala${x.escalas > 1 ? 's' : ''}</small></span><span>${fmtN(x.millas)}</span></div>`).join('');
+  const mb = relevadoOk() ? masBaratoDia(dir) : null;
+  const nAs = asientosN();
+  const filasDir = (dir?.directos || []).map(x => filaVuelo(x, false)).join('')
+    + (dir?.con_escala || []).map(x => filaVuelo(x, true)).join('');
   const boxVuelos = dir
-    ? `<div class="box"><h4>Vuelos ese día · millas</h4>${filasDir}<p class="sello" style="margin:6px 0 0">relevado en Smiles ${hace(S.d.directos?.generado)}</p></div>`
-    : `<div class="box"><h4>Vuelos ese día</h4><p class="sub">El calendario no dice aerolínea ni escalas. Abrí el día en Smiles para verlo${S.d.directos ? ', o pedime que lo releve' : ''}.</p></div>`;
+    ? `<div class="box"><h4>Vuelos ese día · millas por persona</h4>${filasDir || '<p class="sub">No había vuelos con lugar para todos.</p>'}
+        <p class="sello" style="margin:6px 0 0">${buscadoTxt()} · ${hace(dir.consultado || S.d.directos?.generado)}</p></div>`
+    : `<div class="box"><h4>Vuelos ese día</h4><p class="sub">El calendario no dice aerolínea, escalas ni si hay ${nAs} lugares. Abrí el día en Smiles para verlo${S.d.directos ? ', o pedime que lo releve' : ''}.</p></div>`;
+
+  // Total del grupo: el directo si estás mirando directos; si no, lo más
+  // barato con lugar para todos (o el calendario si no hay relevamiento).
+  const sinDirecto = s.modo === 'directo' && !md && !!dir;
+  let elegido = s.modo === 'directo' ? md : mb || null;
+  // mas_barato no trae el número de vuelo: si es directo, lo busco en la lista
+  if(elegido && !elegido.escalas && !elegido.vuelo)
+    elegido = (dir?.directos || []).find(x => x.aerolinea === elegido.aerolinea && x.millas === elegido.millas && alcanza(x)) || elegido;
+  const precioIda = elegido ? elegido.millas : sinDirecto ? null : cal;
+  const queIda = elegido ? `${aerol(elegido.aerolinea)} ${elegido.escalas ? 'con escala' : 'directo'}` : 'calendario, para 1: puede no haber lugar para todos';
+
+  // Calendario de Smiles (1 asiento, cada hora) vs. lo relevado para el grupo.
+  const avisoCal = !(cal && mb) ? ''
+    : cal < mb.millas
+      ? `<p class="sub" style="margin-top:6px"><span class="warn">Ese precio no tenía ${nAs} lugares</span> cuando lo busqué para ustedes: con lugar para todos, lo más barato era ${fmtN(mb.millas)}.</p>`
+      : cal > mb.millas
+        ? `<p class="sub" style="margin-top:6px">El calendario marcaba más caro que lo que encontré vuelo por vuelo (no siempre muestra todas las tarifas, o estaba desactualizado). Vale lo relevado: ${fmtN(mb.millas)}.</p>`
+        : '';
+  const boxCal = `<div class="box"><h4>Calendario de Smiles</h4>
+      <div class="fila"><span>Más barato del día <small>(para 1, puede tener escala)</small></span><span>${cal ? fmtN(cal) : '—'}</span></div>
+      ${mb ? `<div class="fila"><span>Con lugar para los ${nAs} <small>(${aerol(mb.aerolinea)} ${mb.escalas ? 'con escala' : 'directo'})</small></span><span>${fmtN(mb.millas)}</span></div>` : ''}
+      ${avisoCal}
+    </div>`;
 
   // Efectivo: cada directo con su vuelo, y el más barato si es con escala.
   const efDirs = (ef?.directos || []).slice().sort((a, b) => a.precio - b.precio);
-  const filasEf = efDirs.map(x => `<div class="fila"><span>${aerol(x.aerolinea)} directo <small>${esc(x.vuelo || '')}${x.sale ? ` · ${x.sale}→${x.llega}${x.llega_dia ? '+1' : ''}` : ''}</small></span><span>${fmtUSD(x.precio)}</span></div>`).join('')
-    + (ef?.mas_barato && ef.mas_barato.escalas ? `<div class="fila"><span>Más barato <small>${(ef.mas_barato.aerolineas || []).map(aerol).join(' + ')} · ${ef.mas_barato.escalas} escala${ef.mas_barato.escalas > 1 ? 's' : ''}</small></span><span>${fmtUSD(ef.mas_barato.precio)}</span></div>` : '');
-  // Comparar contra el MISMO vuelo en efectivo (misma aerolínea), no contra cualquiera.
-  const mismo = md && efDirs.find(x => x.aerolinea === md.aerolinea);
-  const cmp = md && mismo ? `<p class="sub" style="margin-top:6px">${aerol(md.aerolinea)} directo en millas: <b>≈ ${fmtUSD(md.millas * um)}</b> + tasas por persona${md.cabina === 'Premium Economy' ? ' <b>en Premium Economy</b>' : ''}; en efectivo, <b>${fmtUSD(mismo.precio)}</b>${md.cabina === 'Premium Economy' ? ' en económica' : ''}. ${md.millas * um < mismo.precio ? '<span class="ok">Conviene en millas.</span>' : '<span class="warn">Conviene pagar en efectivo.</span>'}</p>` : '';
+  const efMin = ef?.mas_barato || null;
+  const filasEf = efDirs.map(x => `<div class="fila"><span>${aerol(x.aerolinea)} directo <small>${esc(x.vuelo || '')}${x.sale ? ` · ${horario(x)}` : ''}</small></span><span>${fmtUSD(x.precio)}</span></div>`).join('')
+    + (efMin && efMin.escalas ? `<div class="fila"><span>Más barato <small>${(efMin.aerolineas || []).map(aerol).join(' + ')} · ${efMin.escalas} escala${efMin.escalas > 1 ? 's' : ''}</small></span><span>${fmtUSD(efMin.precio)}</span></div>` : '');
+  // Comparar lo que se está sumando arriba (elegido) contra lo equivalente en
+  // efectivo: el MISMO vuelo si es directo; si es con escala, lo más barato con escala.
+  const efVuelo = elegido && !elegido.escalas && elegido.vuelo ? efDirs.find(x => x.vuelo === elegido.vuelo) : null;
+  const efMismo = efVuelo || (elegido && !elegido.escalas ? efDirs.find(x => x.aerolinea === elegido.aerolinea) : null);
+  const efRef = efMismo || (elegido?.escalas ? (efMin?.escalas ? efMin : null) : efDirs[0] || null);
+  const nomEf = x => x === efMismo ? (efVuelo ? 'el mismo vuelo' : `${aerol(x.aerolinea)} directo ${esc(x.vuelo || '')}`) : x.aerolineas ? `${(x.aerolineas || []).map(aerol).join(' + ')} con escala` : `${aerol(x.aerolinea)} directo`;
+  const cab = elegido?.cabina && elegido.cabina !== 'Económica' ? elegido.cabina : '';
+  const cmp = elegido && efRef ? `<p class="sub" style="margin-top:6px">${queIda} en millas: <b>≈ ${fmtUSD(elegido.millas * um)}</b> + tasas por persona${cab ? ` <b>en ${esc(cab)}</b>` : ''}; en efectivo, ${nomEf(efRef)}: <b>${fmtUSD(efRef.precio)}</b>${cab ? ' en económica' : ''}. ${elegido.millas * um < efRef.precio ? '<span class="ok">Conviene en millas.</span>' : '<span class="warn">Conviene pagar en efectivo.</span>'}</p>` : '';
+  // Para el grupo: el mismo vuelo, el directo más barato y lo más barato.
+  const filaG = (txt, usd) => `<div class="fila"><span>${txt} <small>${fmtUSD(usd)} c/u</small></span><span>${fmtUSD(costoGrupo(usd).total)}</span></div>`;
+  const opcG = [];
+  if(efMismo) opcG.push(filaG(efVuelo ? `Mismo vuelo (${aerol(efMismo.aerolinea)} ${esc(efMismo.vuelo || '')})` : `${aerol(efMismo.aerolinea)} directo ${esc(efMismo.vuelo || '')}`, efMismo.precio));
+  if(efDirs[0] && efDirs[0] !== efMismo) opcG.push(filaG(`Directo más barato (${aerol(efDirs[0].aerolinea)})`, efDirs[0].precio));
+  if(efMin && efMin.escalas) opcG.push(filaG(`Lo más barato (${(efMin.aerolineas || []).map(aerol).join(' + ')} con escala)`, efMin.precio));
+  const efGrupo = opcG.length ? `<h4 style="margin-top:12px">Para los ${paxN()} en efectivo · estimado</h4>${opcG.join('')}
+      <p class="sello" style="margin:4px 0 0">${nAs} pasajes${pax().bebes ? ` + ${pax().bebes === 1 ? 'la bebé' : 'los bebés'} ≈ ${Math.round(BEBE_PCT * 100)} % de un pasaje` : ''}</p>` : '';
   const boxEf = ef
-    ? `<div class="box"><h4>En efectivo · Google Flights</h4>${filasEf || '<p class="sub">Sin directos ese día.</p>'}${cmp}
+    ? `<div class="box"><h4>En efectivo · Google Flights · por persona</h4>${filasEf || '<p class="sub">Sin directos ese día.</p>'}${cmp}${efGrupo}
         <p class="sello" style="margin:6px 0 0">${S.d.efectivo?.con_valija ? 'con valija' : 'tarifa base: puede no incluir valija'} · ${hace(ef.consultado || S.d.efectivo?.generado)}</p></div>`
     : '';
 
-  // total: ida elegida (directo si estás mirando directos) + vuelta fija
-  const precioIda = s.modo === 'directo' && md ? md.millas : cal;
-  const n = paxN();
-  let vtaTxt = '';
+  let vtaTxt = '', totalIV = '';
   if(s.vuelta && s.vuelta > iso){
     const nn = noches(iso, s.vuelta);
-    vtaTxt = `<span>vuelta ${fechaCorta(s.vuelta)} · ${nn} noches</span>`;
+    vtaTxt = `<span>${vueltaComprada() ? '✓ vuelta comprada' : 'vuelta'} ${fechaCorta(s.vuelta)} · ${nn} noches</span>`;
+    const vd = vueltaComprada() ? null : minDirecto(directosDe(s.vAp || s.ap, orig, s.vuelta));
+    if(vd && precioIda && relevadoOk()){
+      const tot = costoGrupo(precioIda).total + costoGrupo(vd.millas).total;
+      totalIV = `<div class="total total--iv"><b>≈ ${fmtN(tot)} millas</b><span>ida y vuelta para los ${paxN()} (vuelta ${aerol(vd.aerolinea)} directo ${fmtN(vd.millas)} c/u)</span><span>≈ ${fmtUSD(tot * um)} + tasas</span></div>`;
+    }
   }
-  const total = precioIda ? `<div class="total"><b>${fmtN(precioIda * n)} millas</b>
-      <span>la ida para los ${n} (${fmtN(precioIda)} c/u${s.modo === 'directo' && md ? ', directo' : ''})</span>
-      <span>≈ ${fmtUSD(precioIda * n * um)} + tasas</span>${vtaTxt}</div>` : '';
+  const total = precioIda ? `<div class="total"><b>≈ ${fmtN(costoGrupo(precioIda).total)} millas</b>
+      <span>la ida para los ${paxN()} · ${queIda}</span>
+      <span>≈ ${fmtUSD(costoGrupo(precioIda).total * um)} + tasas</span>${vtaTxt}
+      <span class="total__det">${desgloseGrupo(precioIda)}</span></div>${totalIV}`
+    : sinDirecto ? `<div class="nota">Ese día no hay vuelo directo con lugar para los ${asientosN()}. Pasá a "Más barato" para ver las opciones con escala.</div>` : '';
 
   const btns = `<div class="btns">
       <a class="btn" href="${smilesIda(orig, s.ap, iso)}" target="_blank" rel="noopener">Abrir este día en Smiles</a>
-      ${s.vuelta && s.vuelta > iso ? `<a class="btn sec" href="${smilesIdaVuelta(orig, s.ap, iso, s.vuelta)}" target="_blank" rel="noopener">Ida y vuelta en Smiles</a>` : ''}
-    </div><p class="sello" style="margin-top:6px">Los links abren con ${paxTxt()}.</p>`;
+      ${s.vuelta && s.vuelta > iso && !vueltaComprada() ? `<a class="btn sec" href="${smilesIdaVuelta(orig, s.ap, iso, s.vuelta)}" target="_blank" rel="noopener">Ida y vuelta en Smiles</a>` : ''}
+    </div><p class="sello" style="margin-top:6px">Los links abren la búsqueda para ${paxTxt()}.</p>`;
 
   return `<div class="card" id="detalle">
     <h3>Ida · ${fechaCorta(iso)} · ${esc(orig)} → ${esc(s.ap)}</h3>
-    <div class="det__grid">
-      <div class="box"><h4>Calendario de Smiles</h4>
-        <div class="fila"><span>Más barato del día <small>(puede tener escala)</small></span><span>${cal ? fmtN(cal) : '—'}</span></div>
-        ${cal ? `<div class="fila"><span>En dólares <small>(lo que cuesta comprar esas millas)</small></span><span>≈ ${fmtUSD(cal * um)}</span></div>` : ''}
-      </div>
-      ${boxVuelos}${boxEf}
-    </div>
+    <div class="det__grid">${boxCal}${boxVuelos}${boxEf}</div>
     ${total}${btns}
   </div>`;
 }
@@ -337,21 +449,37 @@ function vistaVuelta(orig, d){
   const s = S.sel;
   const ap = s.vAp || s.ap;
   const V = vueltas(s.dest, ap);
+  if(vueltaComprada()){
+    const pv = plan().vuelta;
+    return `<div class="card comprada">
+      <h3><span class="ok">✓</span> Vuelta comprada · ${fechaCorta(pv.fecha)} · ${esc(pv.origen)} → ${esc(pv.destino)}</h3>
+      <p class="sub">${esc(pv.detalle || '')}${pv.detalle ? '. ' : ''}Solo falta la ida.${S.sel.ap !== pv.origen ? ` Ojo: estás mirando la ida a ${esc(S.sel.ap)} y la vuelta sale de ${esc(pv.origen)}.` : ''}</p>
+    </div>`;
+  }
   if(s.vuelta){
     const iso = s.vuelta, mi = V.m[iso];
     const dir = directosDe(ap, orig, iso), md = minDirecto(dir);
     const ef = efectivoDe(ap, orig, iso);
-    const filas = (dir?.directos || []).map(x => `<div class="fila"><span>${aerol(x.aerolinea)} directo</span><span>${fmtN(x.millas)}</span></div>`).join('')
-      + (dir?.con_escala || []).map(x => `<div class="fila"><span>${aerol(x.aerolinea)} <small>con escala</small></span><span>${fmtN(x.millas)}</span></div>`).join('');
+    const filas = (dir?.directos || []).map(x => filaVuelo(x, false)).join('')
+      + (dir?.con_escala || []).map(x => filaVuelo(x, true)).join('');
+    const efDirs = (ef?.directos || []).slice().sort((a, b) => a.precio - b.precio);
+    const filasEf = efDirs.length
+      ? efDirs.map(x => `<div class="fila"><span>${aerol(x.aerolinea)} directo <small>${esc(x.vuelo || '')}${x.sale ? ' · ' + horario(x) : ''}</small></span><span>${fmtUSD(x.precio)}</span></div>`).join('')
+      : ef?.directo ? `<div class="fila"><span>Directo <small>${(ef.directo.aerolineas || []).map(aerol).join(' + ')}</small></span><span>${fmtUSD(ef.directo.precio)}</span></div>` : '';
+    const totV = md && relevadoOk() ? `<div class="total"><b>≈ ${fmtN(costoGrupo(md.millas).total)} millas</b>
+        <span>la vuelta para los ${paxN()} · ${aerol(md.aerolinea)} directo</span>
+        <span>≈ ${fmtUSD(costoGrupo(md.millas).total * usdMilla())} + tasas</span>
+        <span class="total__det">${desgloseGrupo(md.millas)}</span></div>` : '';
     return `<div class="card">
       <div class="cal__head"><h3>Vuelta · ${fechaCorta(iso)} · ${esc(ap)} → ${esc(orig)}</h3>
         <button class="btn sec" data-act="sinvuelta" style="margin-left:auto">Cambiar fecha</button></div>
       <div class="det__grid">
-        <div class="box"><h4>Calendario de Smiles</h4><div class="fila"><span>Más barato del día</span><span>${mi ? fmtN(mi) : 'sin dato'}</span></div>
+        <div class="box"><h4>Calendario de Smiles</h4><div class="fila"><span>Más barato del día <small>(para 1)</small></span><span>${mi ? fmtN(mi) : 'sin dato'}</span></div>
           <p class="sello" style="margin:6px 0 0">${V.g[iso] ? hace(V.g[iso]) : ''}</p></div>
-        ${dir ? `<div class="box"><h4>Vuelos ese día · millas</h4>${filas}<p class="sello" style="margin:6px 0 0">relevado en Smiles ${hace(S.d.directos?.generado)}</p></div>` : ''}
-        ${ef?.directo ? `<div class="box"><h4>En efectivo · Google Flights</h4><div class="fila"><span>Directo <small>${(ef.directo.aerolineas || []).map(aerol).join(' + ')}</small></span><span>${fmtUSD(ef.directo.precio)}</span></div></div>` : ''}
+        ${dir ? `<div class="box"><h4>Vuelos ese día · millas por persona</h4>${filas || '<p class="sub">No había vuelos con lugar para todos.</p>'}<p class="sello" style="margin:6px 0 0">${buscadoTxt()} · ${hace(dir.consultado || S.d.directos?.generado)}</p></div>` : ''}
+        ${filasEf ? `<div class="box"><h4>En efectivo · Google Flights · por persona</h4>${filasEf}</div>` : ''}
       </div>
+      ${totV}
       <div class="btns"><a class="btn sec" href="${smilesIda(ap, orig, iso)}" target="_blank" rel="noopener">Abrir la vuelta en Smiles</a></div>
     </div>`;
   }
@@ -416,7 +544,7 @@ function vistaDestinos(){
   }
   return `<div class="card">
     <h2>Todos los destinos</h2>
-    <p class="sub">Precio más barato de ida en millas por persona, por mes. La tira es el mes día por día (más alta y verde = más barata). Tocá un renglón para ver el calendario.</p>
+    <p class="sub">Precio más barato de ida en millas para 1 persona, por mes (para el grupo puede salir más: el detalle de cada día lo aclara). La tira es el mes día por día (más alta y verde = más barata). Tocá un renglón para ver el calendario.</p>
     <table class="tabla" style="margin-top:10px">
       <thead><tr><th>Mes</th><th class="num">Mínimo</th><th class="ocultable">Al mínimo</th><th class="ocultable">vs. promedio</th><th>Estado</th><th>El mes</th></tr></thead>
       <tbody>${h}</tbody></table>
@@ -430,8 +558,9 @@ function vistaInfo(){
     <div class="det__grid">
       <div class="box"><h4>Calendario de Smiles</h4><p class="sub">Tu Mac consulta cada hora (de 9 a 23) el precio más barato de cada día para cada ruta. Es rápido y cubre todo, pero <b>no dice aerolínea ni si es directo</b>.</p>
         <p class="sello">último barrido ${hace(S.d.latest?.generado)} · ${S.d.latest?.total_rutas ?? '—'} rutas</p></div>
-      <div class="box"><h4>Vuelos día por día</h4><p class="sub">Aerolínea, directo o con escala, cabina y asientos. Smiles bloquea al robot para esto, así que se releva desde un navegador de verdad: pedímelo cuando quieras para el mes que estés mirando.</p>
-        <p class="sello">${S.d.directos ? 'último relevamiento ' + hace(S.d.directos.generado) : 'sin relevamientos'}</p></div>
+      <div class="box"><h4>Vuelos día por día</h4><p class="sub">Aerolínea, directo o con escala, cabina y asientos. ${relevadoOk() ? `Se busca para el grupo entero (${paxTxt()}): Smiles solo muestra los vuelos con lugar para los ${asientosN()}, y a veces más caros que para uno solo.` : `El último relevamiento fue para ${relevadoPara() === 1 ? '1 persona' : relevadoPara() + ' asientos'}: para el grupo (${asientosN()} asientos) hay que rehacerlo.`} Smiles bloquea al robot para esto, así que se releva desde un navegador de verdad: pedímelo cuando quieras para el mes que estés mirando.</p>
+        <p class="sello">${S.d.directos ? `último relevamiento ${hace(S.d.directos.generado)} · ${buscadoTxt()}` : 'sin relevamientos'}</p></div>
+      <div class="box"><h4>Cómo se calcula el total</h4><p class="sub">Precio por persona × ${asientosN()} asientos (${pax().ninos ? `los adultos y ${pax().ninos === 1 ? 'la nena' : 'los chicos'} pagan` : 'cada uno paga'} lo mismo en millas)${pax().bebes ? ` + la bebé a upa, que no ocupa asiento: estimada en ${Math.round(BEBE_PCT * 100)} % del adulto (Smiles lo confirma recién al emitir)` : ''}. Las tasas se pagan aparte.</p></div>
       <div class="box"><h4>Efectivo · Google Flights</h4><p class="sub">Precio en dólares de cada día para tu plan, con aerolínea y escalas. Sirve para saber si conviene usar millas o pagar.</p>
         <p class="sello">${S.d.efectivo ? hace(S.d.efectivo.generado) : 'todavía sin datos'}</p></div>
       <div class="box"><h4>Cuánto vale tu milla</h4><p class="sub">AR$ ${String(m.precio_milla_ars ?? S.d.config?.precio_milla_ars ?? '—').replace('.', ',')} por milla al dólar MEP de ${m.dolar_mep ? '$ ' + fmtN(m.dolar_mep) : '—'}: cada 100.000 millas ≈ ${fmtUSD(100000 * usdMilla())}.</p></div>

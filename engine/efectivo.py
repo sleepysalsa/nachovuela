@@ -194,7 +194,8 @@ def main():
         return 0
 
     tramos_plan = [("ida", plan["ida"])]
-    if plan.get("vuelta"):
+    # Si la vuelta ya está comprada no hace falta seguir mirándole el precio.
+    if plan.get("vuelta") and not plan["vuelta"].get("comprada"):
         tramos_plan.append(("vuelta", plan["vuelta"]))
 
     previo = leer_previo()
