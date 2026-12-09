@@ -99,11 +99,17 @@
     "vuelta": {
       "origen": "MIA",
       "destino": "EZE",
-      "fecha": "2027-06-09",
-      "comprada": true,
-      "detalle": "American directo, con valija, sacada con Viaje Fácil de Smiles"
+      "desde": "2027-05-10",
+      "hasta": "2027-07-31",
+      "actual": {
+        "fecha": "2027-06-09",
+        "detalle": "American directo con valija, sacada con Viaje Fácil de Smiles",
+        "nota": "Hay que cambiarla: se pisa con el viaje de Felix. Viaje Fácil (lo dice Smiles): se reserva hasta 11 meses antes y se confirma hasta 60 días antes del vuelo; para el 9-jun, hasta el 10-abr. Según lo que encontré (confirmalo en Smiles > Mis viajes): si no la confirmás se cae sola y te devuelven las tasas, y se pueden tener 2 Viaje Fácil a la vez, así que podés reservar la fecha nueva antes de soltar esta. Si ya está emitida, Smiles no cambia fechas: hay que cancelarla (si la tarifa lo permite; la multa ronda los US$ 200) y sacar otra."
+      }
     },
-    "nota": "La vuelta ya está comprada: 9-jun, American directo con valija (Viaje Fácil). Falta la ida en mayo para los 6."
+    "nota": "Hay que cambiar la vuelta del 9-jun (se pisa con el viaje de Felix). En \"Vuelta\" están todos los días del 10-may al 31-jul buscados para los 6: elegí el que más te convenga.",
+    "foco": "vuelta",
+    "evitar": []
   },
-  "_plan_nota": "El viaje que estás armando. La app abre en esta pantalla: calendario de idas del mes elegido contra la vuelta fija. El motor de efectivo (Google Flights) consulta estos tramos. Para cambiarlo, tocá destino/mes/fecha acá o desde la app."
+  "_plan_nota": "El viaje que estás armando. La app abre en \"foco\" (ida o vuelta). ida.mes = el mes de ida que mira el calendario. vuelta.desde/hasta = el rango de fechas de vuelta que consulta el efectivo (Google Flights); vuelta.fecha + \"comprada\": true = vuelta ya comprada (no se consulta más). vuelta.actual = el pasaje que tenés y querés cambiar: la app lo marca en el calendario. evitar = fechas en las que no podés estar de viaje, ej. [{\"desde\": \"2027-05-25\", \"hasta\": \"2027-06-08\", \"motivo\": \"viaja Felix\"}]: la app las marca rayadas."
 }

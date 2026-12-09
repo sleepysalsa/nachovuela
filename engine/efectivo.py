@@ -11,7 +11,9 @@ Corre con el venv propio (Python >= 3.10, la librería `flights`):
 
 Lee el bloque "plan" de engine/config.json y escribe data/efectivo.json.
   - ida:    todos los días de ida.mes (los que ya pasaron se saltean)
-  - vuelta: vuelta.fecha ±2 días (o todo vuelta.mes si trae "mes")
+  - vuelta: vuelta.fecha ±2 días (o todo vuelta.mes si trae "mes", o del
+            vuelta.desde al vuelta.hasta si trae un rango; si está "comprada",
+            no se consulta)
 
 Es amable con Google: de a una consulta, pausa al azar de 1,5 a 3 s, pocos
 reintentos y tope de tiempo total. Nunca rompe a quien lo llama:
@@ -68,6 +70,9 @@ def fechas_tramo(t):
     """Fechas a consultar de un tramo del plan (ya sin las que pasaron)."""
     if t.get("mes"):
         fechas = dias_del_mes(t["mes"])
+    elif t.get("desde") and t.get("hasta"):
+        a, b = dt.date.fromisoformat(t["desde"]), dt.date.fromisoformat(t["hasta"])
+        fechas = [a + dt.timedelta(days=d) for d in range((b - a).days + 1)]
     elif t.get("fecha"):
         f = dt.date.fromisoformat(t["fecha"])
         fechas = [f + dt.timedelta(days=d) for d in range(-2, 3)]

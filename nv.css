@@ -71,13 +71,22 @@ main{max-width:1080px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-le
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
 .seg button{border:0;background:none;padding:7px 12px;font-size:13.5px;font-weight:650;cursor:pointer;color:var(--ink2);min-height:36px}
 .seg button.on{background:var(--brand);color:#fff}
+/* ida / vuelta: dos botones grandes que también resumen el viaje */
+.tramos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.tramo{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;text-align:left;cursor:pointer;
+  display:flex;flex-direction:column;gap:1px;min-height:54px;min-width:0}
+.tramo small{font-size:12px;color:var(--ink2);font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tramo b{font-size:16px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tramo.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.tramo.on small{color:#fff;opacity:.8}
 
 /* ---------- destacado ---------- */
 .destacado{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--t0);background:#f1faf4;border-radius:var(--radius);padding:12px 14px;margin-bottom:14px}
 .destacado__ico{font-size:22px;line-height:1}
 .destacado b{font-size:16px}
 .destacado p{margin:2px 0 0;font-size:13.5px;color:var(--ink2)}
-.destacado .btn{margin-left:auto;flex:none}
+.destacado .btn{flex:none}
+.destacado__btns{margin-left:auto;flex:none;display:flex;flex-direction:column;gap:6px}
 
 /* ---------- botones ---------- */
 .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--brand);background:var(--brand);color:#fff;
@@ -107,6 +116,10 @@ main{max-width:1080px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-le
 .dia.pasado{opacity:.35}
 .dia.sel{outline:3px solid var(--sel);outline-offset:1px}
 .dia.vta{box-shadow:inset 0 0 0 2px var(--amber)}
+.dia.act{border:2px dashed var(--brand)}
+.dia.evit{background-image:repeating-linear-gradient(135deg,rgba(0,0,0,.10) 0 3px,transparent 3px 8px)}
+.leyenda .ley-act{border:2px dashed var(--brand);background:transparent}
+.leyenda .ley-evit{background:repeating-linear-gradient(135deg,rgba(0,0,0,.25) 0 2px,transparent 2px 5px);border:1px solid var(--line)}
 .dia .estrella{position:absolute;top:3px;right:5px;font-size:12px}
 .leyenda{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12px;color:var(--ink2)}
 .leyenda i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
@@ -127,6 +140,12 @@ main{max-width:1080px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-le
 .total--iv{background:#2c3f73;margin-top:8px}
 .comprada{border-color:var(--t0);background:#f1faf4}
 .comprada h3{margin:0 0 2px}
+.actual{border-color:var(--amber);background:var(--amber-bg)}
+.actual h3{margin:0 0 4px}
+.actual h3 .sub{font-weight:500}
+.como{margin-top:6px}
+.como summary{cursor:pointer;font-weight:650;color:var(--brand);font-size:13.5px}
+.como p{margin-top:6px}
 .ok{color:var(--t0);font-weight:700}
 .warn{color:var(--amber);font-weight:700}
 
@@ -176,7 +195,9 @@ main{max-width:1080px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-le
   .dia__n{font-size:10.5px}
   .cal__head .seg{margin-left:0}
   .destacado{flex-wrap:wrap}
-  .destacado .btn{margin-left:0}
+  .destacado__btns{margin-left:0;flex-direction:row;flex-wrap:wrap}
+  .tramo{padding:7px 10px}
+  .tramo b{font-size:15px}
   .estado{font-size:11.5px}
   .tabla .ocultable{display:none}
   .tira{min-width:60px}
