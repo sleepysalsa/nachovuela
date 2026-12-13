@@ -1,9 +1,9 @@
 {
-  "generado": "2026-12-13T09:34:30-03:00",
-  "iniciado": "2026-12-13T09:20:09-03:00",
+  "generado": "2026-12-13T11:35:10-03:00",
+  "iniciado": "2026-12-13T11:20:08-03:00",
   "modo": "rapido",
   "estado": "parcial",
-  "total_rutas": 34,
+  "total_rutas": 30,
   "total_consultadas": 58,
   "errores": [
     "EZE->MDZ 2026-09 (congener=false): HTTP 452",
@@ -27,10 +27,12 @@
       "aeropuerto_ciudad": "Miami",
       "moneda": "USD",
       "ym": "2027-04",
-      "consultado": "2026-12-13T09:20:19-03:00",
+      "consultado": "2026-12-13T11:20:18-03:00",
       "mejor_precio_millas": 107200,
-      "mejor_fecha": "2027-04-26",
+      "mejor_fecha": "2027-04-14",
       "dias_min": [
+        "2027-04-14",
+        "2027-04-20",
         "2027-04-26",
         "2027-04-28",
         "2027-04-30"
@@ -39,19 +41,19 @@
       "quartil_bandas": [
         {
           "minPrice": 73400,
-          "maxPrice": 211550
+          "maxPrice": 173925
         },
         {
-          "minPrice": 211551,
-          "maxPrice": 349700
+          "minPrice": 173926,
+          "maxPrice": 274450
         },
         {
-          "minPrice": 349701,
-          "maxPrice": 487850
+          "minPrice": 274451,
+          "maxPrice": 374975
         },
         {
-          "minPrice": 487851,
-          "maxPrice": 626000
+          "minPrice": 374976,
+          "maxPrice": 475500
         }
       ],
       "parcial": false,
@@ -61,7 +63,7 @@
       "motivos": [
         "está en el 25% más barato de esta ruta"
       ],
-      "promedio_historico": 115788,
+      "promedio_historico": 115652,
       "dias": [
         {
           "date": "2027-04-01",
@@ -89,8 +91,8 @@
         },
         {
           "date": "2027-04-04",
-          "miles": 129100,
-          "price_range": 1,
+          "miles": 198000,
+          "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
@@ -106,15 +108,15 @@
         {
           "date": "2027-04-06",
           "miles": 198000,
-          "price_range": 1,
+          "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
         {
           "date": "2027-04-07",
-          "miles": 129100,
-          "price_range": 1,
+          "miles": 198000,
+          "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
@@ -122,7 +124,7 @@
         {
           "date": "2027-04-08",
           "miles": 198000,
-          "price_range": 1,
+          "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
@@ -153,8 +155,8 @@
         },
         {
           "date": "2027-04-12",
-          "miles": 129100,
-          "price_range": 1,
+          "miles": 198000,
+          "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
@@ -162,16 +164,16 @@
         {
           "date": "2027-04-13",
           "miles": 278200,
-          "price_range": 2,
+          "price_range": 3,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
         {
           "date": "2027-04-14",
-          "miles": 155900,
+          "miles": 107200,
           "price_range": 1,
-          "is_lowest": false,
+          "is_lowest": true,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
@@ -193,8 +195,8 @@
         },
         {
           "date": "2027-04-17",
-          "miles": 155900,
-          "price_range": 1,
+          "miles": 278200,
+          "price_range": 3,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
@@ -217,9 +219,9 @@
         },
         {
           "date": "2027-04-20",
-          "miles": 155900,
+          "miles": 107200,
           "price_range": 1,
-          "is_lowest": false,
+          "is_lowest": true,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
@@ -233,8 +235,8 @@
         },
         {
           "date": "2027-04-22",
-          "miles": 155900,
-          "price_range": 1,
+          "miles": 217000,
+          "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
@@ -250,7 +252,7 @@
         {
           "date": "2027-04-24",
           "miles": 278200,
-          "price_range": 2,
+          "price_range": 3,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
@@ -290,7 +292,7 @@
         {
           "date": "2027-04-29",
           "miles": 278200,
-          "price_range": 2,
+          "price_range": 3,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
@@ -318,6 +320,278 @@
       }
     },
     {
+      "ruta": "EZE-MIA-2027-06",
+      "origen": "EZE",
+      "origen_ciudad": "Buenos Aires",
+      "destino_key": "miami",
+      "destino_nombre": "Miami y alrededores",
+      "destino_pais": "Estados Unidos",
+      "destino_emoji": "🌴",
+      "region": "eeuu",
+      "aeropuerto": "MIA",
+      "aeropuerto_ciudad": "Miami",
+      "moneda": "USD",
+      "ym": "2027-06",
+      "consultado": "2026-12-13T11:20:35-03:00",
+      "mejor_precio_millas": 107200,
+      "mejor_fecha": "2027-06-02",
+      "dias_min": [
+        "2027-06-02",
+        "2027-06-03",
+        "2027-06-08"
+      ],
+      "price_range": 1,
+      "quartil_bandas": [
+        {
+          "minPrice": 73400,
+          "maxPrice": 173925
+        },
+        {
+          "minPrice": 173926,
+          "maxPrice": 274450
+        },
+        {
+          "minPrice": 274451,
+          "maxPrice": 374975
+        },
+        {
+          "minPrice": 374976,
+          "maxPrice": 475500
+        }
+      ],
+      "parcial": false,
+      "dias_esperados": null,
+      "min_declarado": 73400,
+      "nivel": "oportunidad",
+      "motivos": [
+        "está en el 25% más barato de esta ruta",
+        "un 22% bajo el promedio"
+      ],
+      "promedio_historico": 137790,
+      "dias": [
+        {
+          "date": "2027-06-01",
+          "miles": 155900,
+          "price_range": 1,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-06-02",
+          "miles": 107200,
+          "price_range": 1,
+          "is_lowest": true,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-06-03",
+          "miles": 107200,
+          "price_range": 1,
+          "is_lowest": true,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-06-04",
+          "miles": 155900,
+          "price_range": 1,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-06-05",
+          "miles": 155900,
+          "price_range": 1,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-06-06",
+          "miles": 155900,
+          "price_range": 1,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-06-07",
+          "miles": 155900,
+          "price_range": 1,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-06-08",
+          "miles": 107200,
+          "price_range": 1,
+          "is_lowest": true,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-06-09",
+          "miles": 155900,
+          "price_range": 1,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-06-10",
+          "miles": 155900,
+          "price_range": 1,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-06-11",
+          "miles": 155900,
+          "price_range": 1,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-06-12",
+          "miles": 155900,
+          "price_range": 1,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-06-13",
+          "miles": 155900,
+          "price_range": 1,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-06-14",
+          "miles": 155900,
+          "price_range": 1,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-06-15",
+          "miles": 155900,
+          "price_range": 1,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-06-16",
+          "miles": 155900,
+          "price_range": 1,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-06-17",
+          "miles": 155900,
+          "price_range": 1,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-06-18",
+          "miles": 156500,
+          "price_range": 1,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-06-19",
+          "miles": 156500,
+          "price_range": 1,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-06-20",
+          "miles": 156500,
+          "price_range": 1,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-06-21",
+          "miles": 156500,
+          "price_range": 1,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-06-25",
+          "miles": 221300,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-06-26",
+          "miles": 221300,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-06-27",
+          "miles": 221300,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-06-29",
+          "miles": 156500,
+          "price_range": 1,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-06-30",
+          "miles": 192200,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        }
+      ],
+      "total_dias_disponibles": 26,
+      "cash": {
+        "precio": 337.0,
+        "moneda": "usd",
+        "fecha": "2026-12-15",
+        "aerolinea": "AR",
+        "escalas": 0,
+        "duracion_min": 555,
+        "link": "https://www.aviasales.com/search/EZE1512MIA1?t=AR17973222001797348300000555EZEMIA_b036dcec2998236c4d89cc393f9abee0_27746&search_date=10122026&expected_price_uuid=01a260c5-aa97-8040-280c-52950fae2770&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=Nh1pZIaZ5N6UAIA3f-xJaA&origin_airports=0&expected_price_source=share&expected_price_currency=usd&expected_price=337",
+        "tipo": "ida",
+        "exacto": false
+      }
+    },
+    {
       "ruta": "EZE-MCO-2027-03",
       "origen": "EZE",
       "origen_ciudad": "Buenos Aires",
@@ -330,7 +604,7 @@
       "aeropuerto_ciudad": "Orlando",
       "moneda": "USD",
       "ym": "2027-03",
-      "consultado": "2026-12-13T09:21:20-03:00",
+      "consultado": "2026-12-13T11:21:25-03:00",
       "mejor_precio_millas": 120400,
       "mejor_fecha": "2027-03-01",
       "dias_min": [
@@ -345,7 +619,7 @@
       "motivos": [
         "un 20% bajo el promedio"
       ],
-      "promedio_historico": 149813,
+      "promedio_historico": 149834,
       "dias": [
         {
           "date": "2027-03-01",
@@ -622,7 +896,7 @@
       "aeropuerto_ciudad": "Nueva York (JFK)",
       "moneda": "USD",
       "ym": "2027-03",
-      "consultado": "2026-12-13T09:29:00-03:00",
+      "consultado": "2026-12-13T11:29:28-03:00",
       "mejor_precio_millas": 130600,
       "mejor_fecha": "2027-03-31",
       "dias_min": [
@@ -654,7 +928,7 @@
       "motivos": [
         "está en el 25% más barato de esta ruta"
       ],
-      "promedio_historico": 144444,
+      "promedio_historico": 144443,
       "dias": [
         {
           "date": "2027-03-01",
@@ -754,7 +1028,7 @@
         },
         {
           "date": "2027-03-13",
-          "miles": 302600,
+          "miles": 358600,
           "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
@@ -826,8 +1100,8 @@
         },
         {
           "date": "2027-03-23",
-          "miles": 175100,
-          "price_range": 1,
+          "miles": 358600,
+          "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
@@ -923,15 +1197,18 @@
       "aeropuerto_ciudad": "Nueva York (JFK)",
       "moneda": "USD",
       "ym": "2027-05",
-      "consultado": "2026-12-13T09:29:06-03:00",
+      "consultado": "2026-12-13T11:29:35-03:00",
       "mejor_precio_millas": 130600,
       "mejor_fecha": "2027-05-04",
       "dias_min": [
         "2027-05-04",
+        "2027-05-05",
         "2027-05-06",
         "2027-05-09",
+        "2027-05-10",
         "2027-05-11",
         "2027-05-17",
+        "2027-05-24",
         "2027-05-25",
         "2027-05-27",
         "2027-05-29"
@@ -963,7 +1240,7 @@
         "está en el 25% más barato de esta ruta",
         "un 17% bajo el promedio"
       ],
-      "promedio_historico": 158281,
+      "promedio_historico": 158280,
       "dias": [
         {
           "date": "2027-05-01",
@@ -975,7 +1252,7 @@
         },
         {
           "date": "2027-05-02",
-          "miles": 304800,
+          "miles": 358600,
           "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
@@ -999,9 +1276,9 @@
         },
         {
           "date": "2027-05-05",
-          "miles": 175100,
+          "miles": 130600,
           "price_range": 1,
-          "is_lowest": false,
+          "is_lowest": true,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
@@ -1023,7 +1300,7 @@
         },
         {
           "date": "2027-05-08",
-          "miles": 247700,
+          "miles": 343400,
           "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
@@ -1039,9 +1316,9 @@
         },
         {
           "date": "2027-05-10",
-          "miles": 247700,
-          "price_range": 2,
-          "is_lowest": false,
+          "miles": 130600,
+          "price_range": 1,
+          "is_lowest": true,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
@@ -1087,7 +1364,7 @@
         },
         {
           "date": "2027-05-16",
-          "miles": 247700,
+          "miles": 343400,
           "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
@@ -1119,15 +1396,15 @@
         },
         {
           "date": "2027-05-20",
-          "miles": 175100,
-          "price_range": 1,
+          "miles": 343400,
+          "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
         {
           "date": "2027-05-21",
-          "miles": 247700,
+          "miles": 343400,
           "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
@@ -1135,7 +1412,7 @@
         },
         {
           "date": "2027-05-22",
-          "miles": 247700,
+          "miles": 343400,
           "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
@@ -1151,9 +1428,9 @@
         },
         {
           "date": "2027-05-24",
-          "miles": 175100,
+          "miles": 130600,
           "price_range": 1,
-          "is_lowest": false,
+          "is_lowest": true,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
@@ -1240,7 +1517,7 @@
       "aeropuerto_ciudad": "Los Ángeles",
       "moneda": "USD",
       "ym": "2027-06",
-      "consultado": "2026-12-13T09:22:11-03:00",
+      "consultado": "2026-12-13T11:22:25-03:00",
       "mejor_precio_millas": 175100,
       "mejor_fecha": "2027-06-21",
       "dias_min": [
@@ -1255,7 +1532,7 @@
       "motivos": [
         "un 17% bajo el promedio"
       ],
-      "promedio_historico": 210314,
+      "promedio_historico": 210211,
       "dias": [
         {
           "date": "2027-06-01",
@@ -1512,6 +1789,312 @@
       }
     },
     {
+      "ruta": "EZE-MAD-2027-04",
+      "origen": "EZE",
+      "origen_ciudad": "Buenos Aires",
+      "destino_key": "madrid",
+      "destino_nombre": "Madrid",
+      "destino_pais": "España",
+      "destino_emoji": "🇪🇸",
+      "region": "europa",
+      "aeropuerto": "MAD",
+      "aeropuerto_ciudad": "Madrid",
+      "moneda": "USD",
+      "ym": "2027-04",
+      "consultado": "2026-12-13T11:22:43-03:00",
+      "mejor_precio_millas": 197700,
+      "mejor_fecha": "2027-04-05",
+      "dias_min": [
+        "2027-04-05",
+        "2027-04-07",
+        "2027-04-12",
+        "2027-04-25",
+        "2027-04-26",
+        "2027-04-28"
+      ],
+      "price_range": 1,
+      "quartil_bandas": [
+        {
+          "minPrice": 131000,
+          "maxPrice": 283600
+        },
+        {
+          "minPrice": 283601,
+          "maxPrice": 436200
+        },
+        {
+          "minPrice": 436201,
+          "maxPrice": 588800
+        },
+        {
+          "minPrice": 588801,
+          "maxPrice": 741400
+        }
+      ],
+      "parcial": false,
+      "dias_esperados": null,
+      "min_declarado": 131000,
+      "nivel": "oportunidad",
+      "motivos": [
+        "está en el 25% más barato de esta ruta"
+      ],
+      "promedio_historico": 208164,
+      "dias": [
+        {
+          "date": "2027-04-01",
+          "miles": 434800,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-04-02",
+          "miles": 414800,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-04-03",
+          "miles": 366000,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-04-04",
+          "miles": 434800,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-04-05",
+          "miles": 197700,
+          "price_range": 1,
+          "is_lowest": true,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-04-06",
+          "miles": 392300,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-04-07",
+          "miles": 197700,
+          "price_range": 1,
+          "is_lowest": true,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-04-08",
+          "miles": 392300,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-04-09",
+          "miles": 221900,
+          "price_range": 1,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-04-10",
+          "miles": 327200,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-04-11",
+          "miles": 392300,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-04-12",
+          "miles": 197700,
+          "price_range": 1,
+          "is_lowest": true,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-04-13",
+          "miles": 375400,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-04-14",
+          "miles": 221900,
+          "price_range": 1,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-04-15",
+          "miles": 327200,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-04-16",
+          "miles": 434800,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-04-17",
+          "miles": 392300,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-04-18",
+          "miles": 373400,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-04-19",
+          "miles": 350400,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-04-20",
+          "miles": 414800,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-04-21",
+          "miles": 291200,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-04-22",
+          "miles": 344100,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-04-23",
+          "miles": 366000,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-04-24",
+          "miles": 430000,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-04-25",
+          "miles": 197700,
+          "price_range": 1,
+          "is_lowest": true,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-04-26",
+          "miles": 197700,
+          "price_range": 1,
+          "is_lowest": true,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-04-27",
+          "miles": 434800,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-04-28",
+          "miles": 197700,
+          "price_range": 1,
+          "is_lowest": true,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-04-29",
+          "miles": 366000,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-04-30",
+          "miles": 319400,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        }
+      ],
+      "total_dias_disponibles": 30,
+      "cash": {
+        "precio": 590.0,
+        "moneda": "usd",
+        "fecha": "2027-04-22",
+        "aerolinea": "LA",
+        "escalas": 1,
+        "duracion_min": 825,
+        "link": "https://www.aviasales.com/search/EZE2204MAD1?t=CA18083595001808438700001020EZEGRUMAD_9e3927b36193bb72b6053f77e3f8977b_48761&search_date=09122026&expected_price_uuid=01a25b21-d105-8031-67cb-641864034ea1&static_fare_key=TY%7CP0%7CH1%7CL1_2_0%7CCH0%7CR0%7CTBC1&itinerary_key=A6yqFQFSd3LOng1fEUNR_Q&origin_airports=0&expected_price_source=share&expected_price_currency=usd&expected_price=590",
+        "tipo": "ida",
+        "exacto": true
+      }
+    },
+    {
       "ruta": "AEP-MDZ-2027-03",
       "origen": "AEP",
       "origen_ciudad": "Buenos Aires",
@@ -1524,7 +2107,7 @@
       "aeropuerto_ciudad": "Mendoza",
       "moneda": "ARS",
       "ym": "2027-03",
-      "consultado": "2026-12-13T09:28:54-03:00",
+      "consultado": "2026-12-13T11:29:22-03:00",
       "mejor_precio_millas": 12000,
       "mejor_fecha": "2027-03-01",
       "dias_min": [
@@ -1565,7 +2148,7 @@
       "min_declarado": 46800,
       "nivel": "bueno",
       "motivos": [],
-      "promedio_historico": 11386,
+      "promedio_historico": 11388,
       "dias": [
         {
           "date": "2027-03-01",
@@ -1842,7 +2425,7 @@
       "aeropuerto_ciudad": "Mendoza",
       "moneda": "ARS",
       "ym": "2027-02",
-      "consultado": "2026-12-13T09:28:42-03:00",
+      "consultado": "2026-12-13T11:29:13-03:00",
       "mejor_precio_millas": 17300,
       "mejor_fecha": "2027-02-23",
       "dias_min": [
@@ -1872,7 +2455,7 @@
       "min_declarado": 46800,
       "nivel": "bueno",
       "motivos": [],
-      "promedio_historico": 15222,
+      "promedio_historico": 15231,
       "dias": [
         {
           "date": "2027-02-01",
@@ -2113,89 +2696,6 @@
       }
     },
     {
-      "ruta": "AEP-MDZ-2026-12",
-      "origen": "AEP",
-      "origen_ciudad": "Buenos Aires",
-      "destino_key": "mendoza",
-      "destino_nombre": "Mendoza",
-      "destino_pais": "Argentina",
-      "destino_emoji": "🍷",
-      "region": "cabotaje",
-      "aeropuerto": "MDZ",
-      "aeropuerto_ciudad": "Mendoza",
-      "moneda": "ARS",
-      "ym": "2026-12",
-      "consultado": "2026-12-13T09:28:32-03:00",
-      "mejor_precio_millas": 32100,
-      "mejor_fecha": "2026-12-31",
-      "dias_min": [
-        "2026-12-31"
-      ],
-      "price_range": 2,
-      "quartil_bandas": [
-        {
-          "minPrice": 46800,
-          "maxPrice": 74150
-        },
-        {
-          "minPrice": 74151,
-          "maxPrice": 101500
-        },
-        {
-          "minPrice": 101501,
-          "maxPrice": 128850
-        },
-        {
-          "minPrice": 128851,
-          "maxPrice": 156200
-        }
-      ],
-      "parcial": false,
-      "dias_esperados": null,
-      "min_declarado": 46800,
-      "nivel": "bueno",
-      "motivos": [],
-      "promedio_historico": 28687,
-      "dias": [
-        {
-          "date": "2026-12-29",
-          "miles": 48900,
-          "price_range": 1,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "ambas"
-        },
-        {
-          "date": "2026-12-30",
-          "miles": 78400,
-          "price_range": 2,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "ambas"
-        },
-        {
-          "date": "2026-12-31",
-          "miles": 32100,
-          "price_range": 2,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "ambas"
-        }
-      ],
-      "total_dias_disponibles": 3,
-      "cash": {
-        "precio": 54.0,
-        "moneda": "usd",
-        "fecha": "2026-12-31",
-        "aerolinea": "JA",
-        "escalas": 0,
-        "duracion_min": 115,
-        "link": "https://www.aviasales.com/search/AEP3112MDZ1?t=JA17987526001798759500000115AEPMDZ_84df14a1d7ec999f7f98edfecfb4f4e7_4473&search_date=12122026&expected_price_uuid=01a26af9-025d-8040-a5aa-6bb1c798fefb&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=1Y3Xw-xonCUMcdeVG-fCsw&origin_airports=0&expected_price_source=share&expected_price_currency=usd&expected_price=54",
-        "tipo": "ida",
-        "exacto": true
-      }
-    },
-    {
       "ruta": "EZE-MIA-2027-03",
       "origen": "EZE",
       "origen_ciudad": "Buenos Aires",
@@ -2208,7 +2708,7 @@
       "aeropuerto_ciudad": "Miami",
       "moneda": "USD",
       "ym": "2027-03",
-      "consultado": "2026-12-13T09:20:14-03:00",
+      "consultado": "2026-12-13T11:20:13-03:00",
       "mejor_precio_millas": 107200,
       "mejor_fecha": "2027-03-04",
       "dias_min": [
@@ -2220,19 +2720,19 @@
       "quartil_bandas": [
         {
           "minPrice": 73400,
-          "maxPrice": 211550
+          "maxPrice": 173925
         },
         {
-          "minPrice": 211551,
-          "maxPrice": 349700
+          "minPrice": 173926,
+          "maxPrice": 274450
         },
         {
-          "minPrice": 349701,
-          "maxPrice": 487850
+          "minPrice": 274451,
+          "maxPrice": 374975
         },
         {
-          "minPrice": 487851,
-          "maxPrice": 626000
+          "minPrice": 374976,
+          "maxPrice": 475500
         }
       ],
       "parcial": false,
@@ -2242,7 +2742,7 @@
       "motivos": [
         "está en el 25% más barato de esta ruta"
       ],
-      "promedio_historico": 111968,
+      "promedio_historico": 111833,
       "dias": [
         {
           "date": "2027-03-01",
@@ -2334,7 +2834,7 @@
         },
         {
           "date": "2027-03-12",
-          "miles": 155900,
+          "miles": 112400,
           "price_range": 1,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
@@ -2351,7 +2851,7 @@
         {
           "date": "2027-03-14",
           "miles": 176200,
-          "price_range": 1,
+          "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
@@ -2367,7 +2867,7 @@
         {
           "date": "2027-03-17",
           "miles": 182200,
-          "price_range": 1,
+          "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
@@ -2383,15 +2883,15 @@
         {
           "date": "2027-03-22",
           "miles": 306900,
-          "price_range": 2,
+          "price_range": 3,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
         {
           "date": "2027-03-23",
-          "miles": 155900,
-          "price_range": 1,
+          "miles": 250100,
+          "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
@@ -2399,7 +2899,7 @@
         {
           "date": "2027-03-24",
           "miles": 182200,
-          "price_range": 1,
+          "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
@@ -2438,8 +2938,8 @@
         },
         {
           "date": "2027-03-29",
-          "miles": 155900,
-          "price_range": 1,
+          "miles": 250100,
+          "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
@@ -2487,33 +2987,40 @@
       "aeropuerto_ciudad": "Miami",
       "moneda": "USD",
       "ym": "2027-05",
-      "consultado": "2026-12-13T09:20:26-03:00",
+      "consultado": "2026-12-13T11:20:28-03:00",
       "mejor_precio_millas": 107200,
-      "mejor_fecha": "2027-05-06",
+      "mejor_fecha": "2027-05-05",
       "dias_min": [
+        "2027-05-05",
         "2027-05-06",
         "2027-05-10",
         "2027-05-11",
         "2027-05-17",
-        "2027-05-28"
+        "2027-05-18",
+        "2027-05-23",
+        "2027-05-24",
+        "2027-05-25",
+        "2027-05-26",
+        "2027-05-28",
+        "2027-05-30"
       ],
       "price_range": 1,
       "quartil_bandas": [
         {
           "minPrice": 73400,
-          "maxPrice": 211550
+          "maxPrice": 173925
         },
         {
-          "minPrice": 211551,
-          "maxPrice": 349700
+          "minPrice": 173926,
+          "maxPrice": 274450
         },
         {
-          "minPrice": 349701,
-          "maxPrice": 487850
+          "minPrice": 274451,
+          "maxPrice": 374975
         },
         {
-          "minPrice": 487851,
-          "maxPrice": 626000
+          "minPrice": 374976,
+          "maxPrice": 475500
         }
       ],
       "parcial": false,
@@ -2523,7 +3030,7 @@
       "motivos": [
         "está en el 25% más barato de esta ruta"
       ],
-      "promedio_historico": 111762,
+      "promedio_historico": 111626,
       "dias": [
         {
           "date": "2027-05-01",
@@ -2559,9 +3066,9 @@
         },
         {
           "date": "2027-05-05",
-          "miles": 155900,
+          "miles": 107200,
           "price_range": 1,
-          "is_lowest": false,
+          "is_lowest": true,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
@@ -2583,8 +3090,8 @@
         },
         {
           "date": "2027-05-08",
-          "miles": 155900,
-          "price_range": 1,
+          "miles": 304600,
+          "price_range": 3,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
@@ -2639,8 +3146,8 @@
         },
         {
           "date": "2027-05-15",
-          "miles": 155900,
-          "price_range": 1,
+          "miles": 204300,
+          "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
@@ -2663,9 +3170,9 @@
         },
         {
           "date": "2027-05-18",
-          "miles": 155900,
+          "miles": 107200,
           "price_range": 1,
-          "is_lowest": false,
+          "is_lowest": true,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
@@ -2687,49 +3194,49 @@
         },
         {
           "date": "2027-05-21",
-          "miles": 155900,
-          "price_range": 1,
+          "miles": 245900,
+          "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
         {
           "date": "2027-05-22",
-          "miles": 155900,
-          "price_range": 1,
+          "miles": 278200,
+          "price_range": 3,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
         {
           "date": "2027-05-23",
-          "miles": 155900,
+          "miles": 107200,
           "price_range": 1,
-          "is_lowest": false,
+          "is_lowest": true,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
         {
           "date": "2027-05-24",
-          "miles": 155900,
+          "miles": 107200,
           "price_range": 1,
-          "is_lowest": false,
+          "is_lowest": true,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
         {
           "date": "2027-05-25",
-          "miles": 155900,
+          "miles": 107200,
           "price_range": 1,
-          "is_lowest": false,
+          "is_lowest": true,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
         {
           "date": "2027-05-26",
-          "miles": 155900,
+          "miles": 107200,
           "price_range": 1,
-          "is_lowest": false,
+          "is_lowest": true,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
@@ -2759,9 +3266,9 @@
         },
         {
           "date": "2027-05-30",
-          "miles": 155900,
+          "miles": 107200,
           "price_range": 1,
-          "is_lowest": false,
+          "is_lowest": true,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
@@ -2800,7 +3307,7 @@
       "aeropuerto_ciudad": "LaGuardia",
       "moneda": "USD",
       "ym": "2027-05",
-      "consultado": "2026-12-13T09:29:29-03:00",
+      "consultado": "2026-12-13T11:30:00-03:00",
       "mejor_precio_millas": 144800,
       "mejor_fecha": "2027-05-18",
       "dias_min": [
@@ -2815,7 +3322,7 @@
       "motivos": [
         "iguala el precio más bajo que registramos"
       ],
-      "promedio_historico": 234992,
+      "promedio_historico": 234731,
       "dias": [
         {
           "date": "2027-05-01",
@@ -3092,7 +3599,7 @@
       "aeropuerto_ciudad": "LaGuardia",
       "moneda": "USD",
       "ym": "2027-03",
-      "consultado": "2026-12-13T09:29:22-03:00",
+      "consultado": "2026-12-13T11:29:52-03:00",
       "mejor_precio_millas": 147800,
       "mejor_fecha": "2027-03-01",
       "dias_min": [
@@ -3116,7 +3623,7 @@
       "motivos": [
         "iguala el precio más bajo que registramos"
       ],
-      "promedio_historico": 173131,
+      "promedio_historico": 173079,
       "dias": [
         {
           "date": "2027-03-01",
@@ -3373,291 +3880,6 @@
       }
     },
     {
-      "ruta": "EZE-MIA-2027-06",
-      "origen": "EZE",
-      "origen_ciudad": "Buenos Aires",
-      "destino_key": "miami",
-      "destino_nombre": "Miami y alrededores",
-      "destino_pais": "Estados Unidos",
-      "destino_emoji": "🌴",
-      "region": "eeuu",
-      "aeropuerto": "MIA",
-      "aeropuerto_ciudad": "Miami",
-      "moneda": "USD",
-      "ym": "2027-06",
-      "consultado": "2026-12-13T09:20:33-03:00",
-      "mejor_precio_millas": 155900,
-      "mejor_fecha": "2027-06-01",
-      "dias_min": [
-        "2027-06-01",
-        "2027-06-02",
-        "2027-06-03",
-        "2027-06-04",
-        "2027-06-05",
-        "2027-06-06",
-        "2027-06-07",
-        "2027-06-08",
-        "2027-06-09",
-        "2027-06-10",
-        "2027-06-11",
-        "2027-06-12",
-        "2027-06-13",
-        "2027-06-14",
-        "2027-06-15",
-        "2027-06-16",
-        "2027-06-17"
-      ],
-      "price_range": 1,
-      "quartil_bandas": [
-        {
-          "minPrice": 73400,
-          "maxPrice": 211550
-        },
-        {
-          "minPrice": 211551,
-          "maxPrice": 349700
-        },
-        {
-          "minPrice": 349701,
-          "maxPrice": 487850
-        },
-        {
-          "minPrice": 487851,
-          "maxPrice": 626000
-        }
-      ],
-      "parcial": false,
-      "dias_esperados": null,
-      "min_declarado": 73400,
-      "nivel": "bueno",
-      "motivos": [
-        "está en el 25% más barato de esta ruta"
-      ],
-      "promedio_historico": 137804,
-      "dias": [
-        {
-          "date": "2027-06-01",
-          "miles": 155900,
-          "price_range": 1,
-          "is_lowest": true,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-06-02",
-          "miles": 155900,
-          "price_range": 1,
-          "is_lowest": true,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-06-03",
-          "miles": 155900,
-          "price_range": 1,
-          "is_lowest": true,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-06-04",
-          "miles": 155900,
-          "price_range": 1,
-          "is_lowest": true,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-06-05",
-          "miles": 155900,
-          "price_range": 1,
-          "is_lowest": true,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-06-06",
-          "miles": 155900,
-          "price_range": 1,
-          "is_lowest": true,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-06-07",
-          "miles": 155900,
-          "price_range": 1,
-          "is_lowest": true,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-06-08",
-          "miles": 155900,
-          "price_range": 1,
-          "is_lowest": true,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-06-09",
-          "miles": 155900,
-          "price_range": 1,
-          "is_lowest": true,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-06-10",
-          "miles": 155900,
-          "price_range": 1,
-          "is_lowest": true,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-06-11",
-          "miles": 155900,
-          "price_range": 1,
-          "is_lowest": true,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-06-12",
-          "miles": 155900,
-          "price_range": 1,
-          "is_lowest": true,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-06-13",
-          "miles": 155900,
-          "price_range": 1,
-          "is_lowest": true,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-06-14",
-          "miles": 155900,
-          "price_range": 1,
-          "is_lowest": true,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-06-15",
-          "miles": 155900,
-          "price_range": 1,
-          "is_lowest": true,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-06-16",
-          "miles": 155900,
-          "price_range": 1,
-          "is_lowest": true,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-06-17",
-          "miles": 155900,
-          "price_range": 1,
-          "is_lowest": true,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-06-18",
-          "miles": 156500,
-          "price_range": 1,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-06-19",
-          "miles": 156500,
-          "price_range": 1,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-06-20",
-          "miles": 156500,
-          "price_range": 1,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-06-21",
-          "miles": 156500,
-          "price_range": 1,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-06-25",
-          "miles": 221300,
-          "price_range": 2,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-06-26",
-          "miles": 221300,
-          "price_range": 2,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-06-27",
-          "miles": 221300,
-          "price_range": 2,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-06-29",
-          "miles": 156500,
-          "price_range": 1,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-06-30",
-          "miles": 192200,
-          "price_range": 1,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        }
-      ],
-      "total_dias_disponibles": 26,
-      "cash": {
-        "precio": 337.0,
-        "moneda": "usd",
-        "fecha": "2026-12-15",
-        "aerolinea": "AR",
-        "escalas": 0,
-        "duracion_min": 555,
-        "link": "https://www.aviasales.com/search/EZE1512MIA1?t=AR17973222001797348300000555EZEMIA_b036dcec2998236c4d89cc393f9abee0_27746&search_date=10122026&expected_price_uuid=01a260c5-aa97-8040-280c-52950fae2770&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=Nh1pZIaZ5N6UAIA3f-xJaA&origin_airports=0&expected_price_source=share&expected_price_currency=usd&expected_price=337",
-        "tipo": "ida",
-        "exacto": false
-      }
-    },
-    {
       "ruta": "EZE-MCO-2027-04",
       "origen": "EZE",
       "origen_ciudad": "Buenos Aires",
@@ -3670,7 +3892,7 @@
       "aeropuerto_ciudad": "Orlando",
       "moneda": "USD",
       "ym": "2027-04",
-      "consultado": "2026-12-13T09:21:27-03:00",
+      "consultado": "2026-12-13T11:21:33-03:00",
       "mejor_precio_millas": 161800,
       "mejor_fecha": "2027-04-01",
       "dias_min": [
@@ -3705,7 +3927,7 @@
       "min_declarado": null,
       "nivel": "bueno",
       "motivos": [],
-      "promedio_historico": 147502,
+      "promedio_historico": 147626,
       "dias": [
         {
           "date": "2027-04-01",
@@ -3974,7 +4196,7 @@
       "aeropuerto_ciudad": "Orlando",
       "moneda": "USD",
       "ym": "2027-05",
-      "consultado": "2026-12-13T09:21:34-03:00",
+      "consultado": "2026-12-13T11:21:43-03:00",
       "mejor_precio_millas": 161800,
       "mejor_fecha": "2027-05-02",
       "dias_min": [
@@ -4015,7 +4237,7 @@
       "min_declarado": null,
       "nivel": "bueno",
       "motivos": [],
-      "promedio_historico": 143598,
+      "promedio_historico": 143566,
       "dias": [
         {
           "date": "2027-05-01",
@@ -4292,7 +4514,7 @@
       "aeropuerto_ciudad": "Orlando",
       "moneda": "USD",
       "ym": "2027-06",
-      "consultado": "2026-12-13T09:21:43-03:00",
+      "consultado": "2026-12-13T11:21:51-03:00",
       "mejor_precio_millas": 161800,
       "mejor_fecha": "2027-06-01",
       "dias_min": [
@@ -4322,7 +4544,7 @@
       "min_declarado": null,
       "nivel": "bueno",
       "motivos": [],
-      "promedio_historico": 166161,
+      "promedio_historico": 166129,
       "dias": [
         {
           "date": "2027-06-01",
@@ -4591,7 +4813,7 @@
       "aeropuerto_ciudad": "Los Ángeles",
       "moneda": "USD",
       "ym": "2027-03",
-      "consultado": "2026-12-13T09:21:50-03:00",
+      "consultado": "2026-12-13T11:22:00-03:00",
       "mejor_precio_millas": 172900,
       "mejor_fecha": "2027-03-01",
       "dias_min": [
@@ -4608,7 +4830,7 @@
       "min_declarado": null,
       "nivel": "bueno",
       "motivos": [],
-      "promedio_historico": 197524,
+      "promedio_historico": 197416,
       "dias": [
         {
           "date": "2027-03-01",
@@ -4865,315 +5087,6 @@
       }
     },
     {
-      "ruta": "EZE-MAD-2027-03",
-      "origen": "EZE",
-      "origen_ciudad": "Buenos Aires",
-      "destino_key": "madrid",
-      "destino_nombre": "Madrid",
-      "destino_pais": "España",
-      "destino_emoji": "🇪🇸",
-      "region": "europa",
-      "aeropuerto": "MAD",
-      "aeropuerto_ciudad": "Madrid",
-      "moneda": "USD",
-      "ym": "2027-03",
-      "consultado": "2026-12-13T09:22:19-03:00",
-      "mejor_precio_millas": 180200,
-      "mejor_fecha": "2027-03-04",
-      "dias_min": [
-        "2027-03-04"
-      ],
-      "price_range": 1,
-      "quartil_bandas": [
-        {
-          "minPrice": 131000,
-          "maxPrice": 283600
-        },
-        {
-          "minPrice": 283601,
-          "maxPrice": 436200
-        },
-        {
-          "minPrice": 436201,
-          "maxPrice": 588800
-        },
-        {
-          "minPrice": 588801,
-          "maxPrice": 741400
-        }
-      ],
-      "parcial": false,
-      "dias_esperados": null,
-      "min_declarado": 131000,
-      "nivel": "bueno",
-      "motivos": [
-        "está en el 25% más barato de esta ruta"
-      ],
-      "promedio_historico": 188151,
-      "dias": [
-        {
-          "date": "2027-03-01",
-          "miles": 197700,
-          "price_range": 1,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-03-02",
-          "miles": 197700,
-          "price_range": 1,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-03-03",
-          "miles": 197700,
-          "price_range": 1,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-03-04",
-          "miles": 180200,
-          "price_range": 1,
-          "is_lowest": true,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-03-05",
-          "miles": 197700,
-          "price_range": 1,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-03-06",
-          "miles": 339700,
-          "price_range": 2,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-03-07",
-          "miles": 366000,
-          "price_range": 2,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-03-08",
-          "miles": 366000,
-          "price_range": 2,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-03-09",
-          "miles": 197700,
-          "price_range": 1,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-03-10",
-          "miles": 344100,
-          "price_range": 2,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-03-11",
-          "miles": 327200,
-          "price_range": 2,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-03-12",
-          "miles": 344100,
-          "price_range": 2,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-03-13",
-          "miles": 339700,
-          "price_range": 2,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-03-14",
-          "miles": 197700,
-          "price_range": 1,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-03-15",
-          "miles": 197700,
-          "price_range": 1,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-03-16",
-          "miles": 197700,
-          "price_range": 1,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-03-17",
-          "miles": 270200,
-          "price_range": 1,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-03-18",
-          "miles": 296600,
-          "price_range": 2,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-03-19",
-          "miles": 443300,
-          "price_range": 3,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-03-20",
-          "miles": 427300,
-          "price_range": 2,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-03-21",
-          "miles": 251000,
-          "price_range": 1,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-03-22",
-          "miles": 270200,
-          "price_range": 1,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-03-23",
-          "miles": 270200,
-          "price_range": 1,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-03-24",
-          "miles": 251000,
-          "price_range": 1,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-03-25",
-          "miles": 373400,
-          "price_range": 2,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-03-26",
-          "miles": 414800,
-          "price_range": 2,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-03-27",
-          "miles": 197700,
-          "price_range": 1,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-03-28",
-          "miles": 430000,
-          "price_range": 2,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-03-29",
-          "miles": 197700,
-          "price_range": 1,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-03-30",
-          "miles": 197700,
-          "price_range": 1,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-03-31",
-          "miles": 221900,
-          "price_range": 1,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        }
-      ],
-      "total_dias_disponibles": 31,
-      "cash": {
-        "precio": 607.0,
-        "moneda": "usd",
-        "fecha": "2027-03-17",
-        "aerolinea": "LA",
-        "escalas": 1,
-        "duracion_min": 780,
-        "link": "https://www.aviasales.com/search/EZE1703MAD1?t=CA18053028001805409300001535EZEGRUMAD_ffe42d02635895476f1d9434eed98f24_50362&search_date=12122026&expected_price_uuid=01a26c5e-e4af-8030-abc1-16caa49141a2&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=6GBbflV-gn7stIWFw6jjsA&origin_airports=0&expected_price_source=share&expected_price_currency=usd&expected_price=607",
-        "tipo": "ida",
-        "exacto": true
-      }
-    },
-    {
       "ruta": "EZE-MAD-2027-05",
       "origen": "EZE",
       "origen_ciudad": "Buenos Aires",
@@ -5186,13 +5099,12 @@
       "aeropuerto_ciudad": "Madrid",
       "moneda": "USD",
       "ym": "2027-05",
-      "consultado": "2026-12-13T09:22:30-03:00",
+      "consultado": "2026-12-13T11:22:48-03:00",
       "mejor_precio_millas": 180200,
       "mejor_fecha": "2027-05-10",
       "dias_min": [
         "2027-05-10",
-        "2027-05-22",
-        "2027-05-28"
+        "2027-05-22"
       ],
       "price_range": 1,
       "quartil_bandas": [
@@ -5220,7 +5132,7 @@
       "motivos": [
         "está en el 25% más barato de esta ruta"
       ],
-      "promedio_historico": 188193,
+      "promedio_historico": 188226,
       "dias": [
         {
           "date": "2027-05-01",
@@ -5344,8 +5256,8 @@
         },
         {
           "date": "2027-05-16",
-          "miles": 197700,
-          "price_range": 1,
+          "miles": 392300,
+          "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
@@ -5432,24 +5344,24 @@
         },
         {
           "date": "2027-05-27",
-          "miles": 197700,
-          "price_range": 1,
+          "miles": 344100,
+          "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
         {
           "date": "2027-05-28",
-          "miles": 180200,
+          "miles": 208300,
           "price_range": 1,
-          "is_lowest": true,
+          "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
         {
           "date": "2027-05-29",
-          "miles": 197700,
-          "price_range": 1,
+          "miles": 344100,
+          "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
@@ -5497,16 +5409,13 @@
       "aeropuerto_ciudad": "Madrid",
       "moneda": "USD",
       "ym": "2027-06",
-      "consultado": "2026-12-13T09:22:34-03:00",
+      "consultado": "2026-12-13T11:22:54-03:00",
       "mejor_precio_millas": 180200,
-      "mejor_fecha": "2027-06-01",
+      "mejor_fecha": "2027-06-03",
       "dias_min": [
-        "2027-06-01",
         "2027-06-03",
-        "2027-06-05",
         "2027-06-06",
         "2027-06-07",
-        "2027-06-10",
         "2027-06-11",
         "2027-06-12",
         "2027-06-13",
@@ -5549,12 +5458,12 @@
       "motivos": [
         "está en el 25% más barato de esta ruta"
       ],
-      "promedio_historico": 166016,
+      "promedio_historico": 166049,
       "dias": [
         {
           "date": "2027-06-01",
-          "miles": 180200,
-          "price_range": 1,
+          "miles": 344100,
+          "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
@@ -5571,21 +5480,21 @@
           "date": "2027-06-03",
           "miles": 180200,
           "price_range": 1,
-          "is_lowest": false,
+          "is_lowest": true,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
         {
           "date": "2027-06-04",
-          "miles": 197700,
-          "price_range": 1,
+          "miles": 327200,
+          "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
         {
           "date": "2027-06-05",
-          "miles": 180200,
+          "miles": 191300,
           "price_range": 1,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
@@ -5595,7 +5504,7 @@
           "date": "2027-06-06",
           "miles": 180200,
           "price_range": 1,
-          "is_lowest": false,
+          "is_lowest": true,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
@@ -5603,7 +5512,7 @@
           "date": "2027-06-07",
           "miles": 180200,
           "price_range": 1,
-          "is_lowest": false,
+          "is_lowest": true,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
@@ -5625,7 +5534,7 @@
         },
         {
           "date": "2027-06-10",
-          "miles": 180200,
+          "miles": 191300,
           "price_range": 1,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
@@ -5635,7 +5544,7 @@
           "date": "2027-06-11",
           "miles": 180200,
           "price_range": 1,
-          "is_lowest": false,
+          "is_lowest": true,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
@@ -5643,7 +5552,7 @@
           "date": "2027-06-12",
           "miles": 180200,
           "price_range": 1,
-          "is_lowest": false,
+          "is_lowest": true,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
@@ -5651,7 +5560,7 @@
           "date": "2027-06-13",
           "miles": 180200,
           "price_range": 1,
-          "is_lowest": false,
+          "is_lowest": true,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
@@ -5659,7 +5568,7 @@
           "date": "2027-06-14",
           "miles": 180200,
           "price_range": 1,
-          "is_lowest": false,
+          "is_lowest": true,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
@@ -5675,7 +5584,7 @@
           "date": "2027-06-16",
           "miles": 180200,
           "price_range": 1,
-          "is_lowest": false,
+          "is_lowest": true,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
@@ -5683,7 +5592,7 @@
           "date": "2027-06-17",
           "miles": 180200,
           "price_range": 1,
-          "is_lowest": false,
+          "is_lowest": true,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
@@ -5691,7 +5600,7 @@
           "date": "2027-06-18",
           "miles": 180200,
           "price_range": 1,
-          "is_lowest": false,
+          "is_lowest": true,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
@@ -5699,7 +5608,7 @@
           "date": "2027-06-19",
           "miles": 180200,
           "price_range": 1,
-          "is_lowest": false,
+          "is_lowest": true,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
@@ -5707,7 +5616,7 @@
           "date": "2027-06-20",
           "miles": 180200,
           "price_range": 1,
-          "is_lowest": false,
+          "is_lowest": true,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
@@ -5715,7 +5624,7 @@
           "date": "2027-06-21",
           "miles": 180200,
           "price_range": 1,
-          "is_lowest": false,
+          "is_lowest": true,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
@@ -5723,7 +5632,7 @@
           "date": "2027-06-22",
           "miles": 180200,
           "price_range": 1,
-          "is_lowest": false,
+          "is_lowest": true,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
@@ -5731,7 +5640,7 @@
           "date": "2027-06-23",
           "miles": 180200,
           "price_range": 1,
-          "is_lowest": false,
+          "is_lowest": true,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
@@ -5739,7 +5648,7 @@
           "date": "2027-06-24",
           "miles": 180200,
           "price_range": 1,
-          "is_lowest": false,
+          "is_lowest": true,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
@@ -5747,7 +5656,7 @@
           "date": "2027-06-25",
           "miles": 180200,
           "price_range": 1,
-          "is_lowest": false,
+          "is_lowest": true,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
@@ -5755,7 +5664,7 @@
           "date": "2027-06-26",
           "miles": 180200,
           "price_range": 1,
-          "is_lowest": false,
+          "is_lowest": true,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
@@ -5818,7 +5727,7 @@
       "aeropuerto_ciudad": "Barcelona",
       "moneda": "USD",
       "ym": "2027-03",
-      "consultado": "2026-12-13T09:22:38-03:00",
+      "consultado": "2026-12-13T11:23:00-03:00",
       "mejor_precio_millas": 180200,
       "mejor_fecha": "2027-03-04",
       "dias_min": [
@@ -5832,7 +5741,7 @@
       "min_declarado": null,
       "nivel": "bueno",
       "motivos": [],
-      "promedio_historico": 168500,
+      "promedio_historico": 168545,
       "dias": [
         {
           "date": "2027-03-01",
@@ -6109,7 +6018,7 @@
       "aeropuerto_ciudad": "Barcelona",
       "moneda": "USD",
       "ym": "2027-05",
-      "consultado": "2026-12-13T09:22:48-03:00",
+      "consultado": "2026-12-13T11:23:13-03:00",
       "mejor_precio_millas": 180200,
       "mejor_fecha": "2027-05-13",
       "dias_min": [
@@ -6124,7 +6033,7 @@
       "min_declarado": null,
       "nivel": "bueno",
       "motivos": [],
-      "promedio_historico": 175492,
+      "promedio_historico": 175537,
       "dias": [
         {
           "date": "2027-05-01",
@@ -6401,7 +6310,7 @@
       "aeropuerto_ciudad": "Barcelona",
       "moneda": "USD",
       "ym": "2027-06",
-      "consultado": "2026-12-13T09:22:54-03:00",
+      "consultado": "2026-12-13T11:23:20-03:00",
       "mejor_precio_millas": 180200,
       "mejor_fecha": "2027-06-05",
       "dias_min": [
@@ -6425,7 +6334,7 @@
       "min_declarado": null,
       "nivel": "bueno",
       "motivos": [],
-      "promedio_historico": 169223,
+      "promedio_historico": 169268,
       "dias": [
         {
           "date": "2027-06-01",
@@ -6694,7 +6603,7 @@
       "aeropuerto_ciudad": "Los Ángeles",
       "moneda": "USD",
       "ym": "2027-05",
-      "consultado": "2026-12-13T09:22:05-03:00",
+      "consultado": "2026-12-13T11:22:19-03:00",
       "mejor_precio_millas": 184300,
       "mejor_fecha": "2027-05-26",
       "dias_min": [
@@ -6707,7 +6616,7 @@
       "min_declarado": null,
       "nivel": "bueno",
       "motivos": [],
-      "promedio_historico": 204258,
+      "promedio_historico": 204178,
       "dias": [
         {
           "date": "2027-05-01",
@@ -6964,7 +6873,7 @@
       }
     },
     {
-      "ruta": "EZE-MAD-2027-04",
+      "ruta": "EZE-MAD-2027-03",
       "origen": "EZE",
       "origen_ciudad": "Buenos Aires",
       "destino_key": "madrid",
@@ -6975,22 +6884,15 @@
       "aeropuerto": "MAD",
       "aeropuerto_ciudad": "Madrid",
       "moneda": "USD",
-      "ym": "2027-04",
-      "consultado": "2026-12-13T09:22:24-03:00",
+      "ym": "2027-03",
+      "consultado": "2026-12-13T11:22:37-03:00",
       "mejor_precio_millas": 197700,
-      "mejor_fecha": "2027-04-05",
+      "mejor_fecha": "2027-03-16",
       "dias_min": [
-        "2027-04-05",
-        "2027-04-07",
-        "2027-04-12",
-        "2027-04-15",
-        "2027-04-18",
-        "2027-04-21",
-        "2027-04-22",
-        "2027-04-24",
-        "2027-04-25",
-        "2027-04-26",
-        "2027-04-28"
+        "2027-03-16",
+        "2027-03-27",
+        "2027-03-29",
+        "2027-03-30"
       ],
       "price_range": 1,
       "quartil_bandas": [
@@ -7018,82 +6920,26 @@
       "motivos": [
         "está en el 25% más barato de esta ruta"
       ],
-      "promedio_historico": 208088,
+      "promedio_historico": 188184,
       "dias": [
         {
-          "date": "2027-04-01",
-          "miles": 434800,
+          "date": "2027-03-01",
+          "miles": 387900,
           "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
         {
-          "date": "2027-04-02",
-          "miles": 414800,
+          "date": "2027-03-02",
+          "miles": 430000,
           "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
         {
-          "date": "2027-04-03",
-          "miles": 246000,
-          "price_range": 1,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-04-04",
-          "miles": 434800,
-          "price_range": 2,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-04-05",
-          "miles": 197700,
-          "price_range": 1,
-          "is_lowest": true,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-04-06",
-          "miles": 392300,
-          "price_range": 2,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-04-07",
-          "miles": 197700,
-          "price_range": 1,
-          "is_lowest": true,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-04-08",
-          "miles": 392300,
-          "price_range": 2,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-04-09",
-          "miles": 221900,
-          "price_range": 1,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-04-10",
+          "date": "2027-03-03",
           "miles": 327200,
           "price_range": 2,
           "is_lowest": false,
@@ -7101,15 +6947,103 @@
           "fuente": "socias"
         },
         {
-          "date": "2027-04-11",
-          "miles": 392300,
+          "date": "2027-03-04",
+          "miles": 344100,
           "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
         {
-          "date": "2027-04-12",
+          "date": "2027-03-05",
+          "miles": 327200,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-03-06",
+          "miles": 344100,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-03-07",
+          "miles": 366000,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-03-08",
+          "miles": 366000,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-03-09",
+          "miles": 430000,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-03-10",
+          "miles": 344100,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-03-11",
+          "miles": 344100,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-03-12",
+          "miles": 344100,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-03-13",
+          "miles": 339700,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-03-14",
+          "miles": 327200,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-03-15",
+          "miles": 344100,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-03-16",
           "miles": 197700,
           "price_range": 1,
           "is_lowest": true,
@@ -7117,31 +7051,15 @@
           "fuente": "socias"
         },
         {
-          "date": "2027-04-13",
-          "miles": 375400,
-          "price_range": 2,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-04-14",
-          "miles": 221900,
+          "date": "2027-03-17",
+          "miles": 270200,
           "price_range": 1,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
         {
-          "date": "2027-04-15",
-          "miles": 197700,
-          "price_range": 1,
-          "is_lowest": true,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-04-16",
+          "date": "2027-03-18",
           "miles": 434800,
           "price_range": 2,
           "is_lowest": false,
@@ -7149,31 +7067,63 @@
           "fuente": "socias"
         },
         {
-          "date": "2027-04-17",
-          "miles": 392300,
+          "date": "2027-03-19",
+          "miles": 443300,
+          "price_range": 3,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-03-20",
+          "miles": 427300,
           "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
         {
-          "date": "2027-04-18",
-          "miles": 197700,
+          "date": "2027-03-21",
+          "miles": 251000,
           "price_range": 1,
-          "is_lowest": true,
+          "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
         {
-          "date": "2027-04-19",
-          "miles": 350400,
+          "date": "2027-03-22",
+          "miles": 344100,
           "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
         {
-          "date": "2027-04-20",
+          "date": "2027-03-23",
+          "miles": 270200,
+          "price_range": 1,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-03-24",
+          "miles": 434800,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-03-25",
+          "miles": 373400,
+          "price_range": 2,
+          "is_lowest": false,
+          "fare_type": "SMILES_CLUB",
+          "fuente": "socias"
+        },
+        {
+          "date": "2027-03-26",
           "miles": 414800,
           "price_range": 2,
           "is_lowest": false,
@@ -7181,7 +7131,7 @@
           "fuente": "socias"
         },
         {
-          "date": "2027-04-21",
+          "date": "2027-03-27",
           "miles": 197700,
           "price_range": 1,
           "is_lowest": true,
@@ -7189,23 +7139,15 @@
           "fuente": "socias"
         },
         {
-          "date": "2027-04-22",
-          "miles": 197700,
-          "price_range": 1,
-          "is_lowest": true,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-04-23",
-          "miles": 366000,
+          "date": "2027-03-28",
+          "miles": 430000,
           "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
         {
-          "date": "2027-04-24",
+          "date": "2027-03-29",
           "miles": 197700,
           "price_range": 1,
           "is_lowest": true,
@@ -7213,7 +7155,7 @@
           "fuente": "socias"
         },
         {
-          "date": "2027-04-25",
+          "date": "2027-03-30",
           "miles": 197700,
           "price_range": 1,
           "is_lowest": true,
@@ -7221,55 +7163,23 @@
           "fuente": "socias"
         },
         {
-          "date": "2027-04-26",
-          "miles": 197700,
+          "date": "2027-03-31",
+          "miles": 221900,
           "price_range": 1,
-          "is_lowest": true,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-04-27",
-          "miles": 434800,
-          "price_range": 2,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-04-28",
-          "miles": 197700,
-          "price_range": 1,
-          "is_lowest": true,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-04-29",
-          "miles": 366000,
-          "price_range": 2,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2027-04-30",
-          "miles": 319400,
-          "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         }
       ],
-      "total_dias_disponibles": 30,
+      "total_dias_disponibles": 31,
       "cash": {
-        "precio": 590.0,
+        "precio": 607.0,
         "moneda": "usd",
-        "fecha": "2027-04-22",
+        "fecha": "2027-03-17",
         "aerolinea": "LA",
         "escalas": 1,
-        "duracion_min": 825,
-        "link": "https://www.aviasales.com/search/EZE2204MAD1?t=CA18083595001808438700001020EZEGRUMAD_9e3927b36193bb72b6053f77e3f8977b_48761&search_date=09122026&expected_price_uuid=01a25b21-d105-8031-67cb-641864034ea1&static_fare_key=TY%7CP0%7CH1%7CL1_2_0%7CCH0%7CR0%7CTBC1&itinerary_key=A6yqFQFSd3LOng1fEUNR_Q&origin_airports=0&expected_price_source=share&expected_price_currency=usd&expected_price=590",
+        "duracion_min": 780,
+        "link": "https://www.aviasales.com/search/EZE1703MAD1?t=CA18053028001805409300001535EZEGRUMAD_ffe42d02635895476f1d9434eed98f24_50362&search_date=12122026&expected_price_uuid=01a26c5e-e4af-8030-abc1-16caa49141a2&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=6GBbflV-gn7stIWFw6jjsA&origin_airports=0&expected_price_source=share&expected_price_currency=usd&expected_price=607",
         "tipo": "ida",
         "exacto": true
       }
@@ -7287,7 +7197,7 @@
       "aeropuerto_ciudad": "Barcelona",
       "moneda": "USD",
       "ym": "2027-04",
-      "consultado": "2026-12-13T09:22:43-03:00",
+      "consultado": "2026-12-13T11:23:04-03:00",
       "mejor_precio_millas": 197700,
       "mejor_fecha": "2027-04-05",
       "dias_min": [
@@ -7321,7 +7231,7 @@
       "min_declarado": null,
       "nivel": "bueno",
       "motivos": [],
-      "promedio_historico": 174852,
+      "promedio_historico": 174942,
       "dias": [
         {
           "date": "2027-04-01",
@@ -7590,7 +7500,7 @@
       "aeropuerto_ciudad": "Los Ángeles",
       "moneda": "USD",
       "ym": "2027-04",
-      "consultado": "2026-12-13T09:21:57-03:00",
+      "consultado": "2026-12-13T11:22:09-03:00",
       "mejor_precio_millas": 200500,
       "mejor_fecha": "2027-04-22",
       "dias_min": [
@@ -7604,7 +7514,7 @@
       "min_declarado": null,
       "nivel": "bueno",
       "motivos": [],
-      "promedio_historico": 206701,
+      "promedio_historico": 206662,
       "dias": [
         {
           "date": "2027-04-01",
@@ -7873,24 +7783,19 @@
       "aeropuerto_ciudad": "Roma Fiumicino",
       "moneda": "USD",
       "ym": "2027-03",
-      "consultado": "2026-12-13T09:29:35-03:00",
+      "consultado": "2026-12-13T11:30:08-03:00",
       "mejor_precio_millas": 203800,
       "mejor_fecha": "2027-03-02",
       "dias_min": [
         "2027-03-02",
-        "2027-03-03",
-        "2027-03-04",
         "2027-03-06",
         "2027-03-09",
         "2027-03-10",
         "2027-03-11",
-        "2027-03-15",
         "2027-03-16",
         "2027-03-25",
-        "2027-03-27",
         "2027-03-28",
-        "2027-03-30",
-        "2027-03-31"
+        "2027-03-30"
       ],
       "price_range": 2,
       "quartil_bandas": null,
@@ -7899,7 +7804,7 @@
       "min_declarado": null,
       "nivel": "bueno",
       "motivos": [],
-      "promedio_historico": 232396,
+      "promedio_historico": 232433,
       "dias": [
         {
           "date": "2027-03-01",
@@ -7919,17 +7824,17 @@
         },
         {
           "date": "2027-03-03",
-          "miles": 203800,
+          "miles": 375800,
           "price_range": 2,
-          "is_lowest": true,
+          "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
         {
           "date": "2027-03-04",
-          "miles": 203800,
+          "miles": 375400,
           "price_range": 2,
-          "is_lowest": true,
+          "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
@@ -8015,9 +7920,9 @@
         },
         {
           "date": "2027-03-15",
-          "miles": 203800,
+          "miles": 511300,
           "price_range": 2,
-          "is_lowest": true,
+          "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
@@ -8039,7 +7944,7 @@
         },
         {
           "date": "2027-03-18",
-          "miles": 294400,
+          "miles": 432500,
           "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
@@ -8063,7 +7968,7 @@
         },
         {
           "date": "2027-03-21",
-          "miles": 267500,
+          "miles": 493000,
           "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
@@ -8071,7 +7976,7 @@
         },
         {
           "date": "2027-03-22",
-          "miles": 267500,
+          "miles": 493000,
           "price_range": 2,
           "is_lowest": false,
           "fare_type": "SMILES_CLUB",
@@ -8111,9 +8016,9 @@
         },
         {
           "date": "2027-03-27",
-          "miles": 203800,
+          "miles": 494700,
           "price_range": 2,
-          "is_lowest": true,
+          "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
@@ -8143,9 +8048,9 @@
         },
         {
           "date": "2027-03-31",
-          "miles": 203800,
+          "miles": 432500,
           "price_range": 2,
-          "is_lowest": true,
+          "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         }
@@ -8176,13 +8081,12 @@
       "aeropuerto_ciudad": "Roma Fiumicino",
       "moneda": "USD",
       "ym": "2027-05",
-      "consultado": "2026-12-13T09:29:39-03:00",
+      "consultado": "2026-12-13T11:30:13-03:00",
       "mejor_precio_millas": 203800,
       "mejor_fecha": "2027-05-02",
       "dias_min": [
         "2027-05-02",
         "2027-05-03",
-        "2027-05-04",
         "2027-05-05",
         "2027-05-06",
         "2027-05-09",
@@ -8191,9 +8095,7 @@
         "2027-05-15",
         "2027-05-16",
         "2027-05-19",
-        "2027-05-21",
         "2027-05-22",
-        "2027-05-23",
         "2027-05-26",
         "2027-05-28",
         "2027-05-29",
@@ -8207,7 +8109,7 @@
       "min_declarado": null,
       "nivel": "bueno",
       "motivos": [],
-      "promedio_historico": 205413,
+      "promedio_historico": 205450,
       "dias": [
         {
           "date": "2027-05-01",
@@ -8235,9 +8137,9 @@
         },
         {
           "date": "2027-05-04",
-          "miles": 203800,
+          "miles": 493000,
           "price_range": 2,
-          "is_lowest": true,
+          "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
@@ -8371,9 +8273,9 @@
         },
         {
           "date": "2027-05-21",
-          "miles": 203800,
+          "miles": 433700,
           "price_range": 2,
-          "is_lowest": true,
+          "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
@@ -8387,9 +8289,9 @@
         },
         {
           "date": "2027-05-23",
-          "miles": 203800,
+          "miles": 432500,
           "price_range": 2,
-          "is_lowest": true,
+          "is_lowest": false,
           "fare_type": "SMILES_CLUB",
           "fuente": "socias"
         },
@@ -8472,178 +8374,6 @@
       }
     },
     {
-      "ruta": "AEP-GRU-2026-12",
-      "origen": "AEP",
-      "origen_ciudad": "Buenos Aires",
-      "destino_key": "sao_paulo",
-      "destino_nombre": "San Pablo",
-      "destino_pais": "Brasil",
-      "destino_emoji": "🇧🇷",
-      "region": "sudamerica",
-      "aeropuerto": "GRU",
-      "aeropuerto_ciudad": "San Pablo (Guarulhos)",
-      "moneda": "USD",
-      "ym": "2026-12",
-      "consultado": "2026-12-13T09:24:16-03:00",
-      "mejor_precio_millas": 128500,
-      "mejor_fecha": "2026-12-31",
-      "dias_min": [
-        "2026-12-31"
-      ],
-      "price_range": 1,
-      "quartil_bandas": [
-        {
-          "minPrice": 42400,
-          "maxPrice": 182550
-        },
-        {
-          "minPrice": 182551,
-          "maxPrice": 322700
-        },
-        {
-          "minPrice": 322701,
-          "maxPrice": 462850
-        },
-        {
-          "minPrice": 462851,
-          "maxPrice": 603000
-        }
-      ],
-      "parcial": false,
-      "dias_esperados": null,
-      "min_declarado": 42400,
-      "nivel": "normal",
-      "motivos": [
-        "está en el 25% más barato de esta ruta",
-        "un 116% sobre el promedio"
-      ],
-      "promedio_historico": 59499,
-      "dias": [
-        {
-          "date": "2026-12-29",
-          "miles": 143900,
-          "price_range": 1,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2026-12-30",
-          "miles": 217500,
-          "price_range": 2,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2026-12-31",
-          "miles": 128500,
-          "price_range": 1,
-          "is_lowest": true,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        }
-      ],
-      "total_dias_disponibles": 3,
-      "cash": {
-        "precio": 222.0,
-        "moneda": "usd",
-        "fecha": "2026-12-18",
-        "aerolinea": "LA",
-        "escalas": 0,
-        "duracion_min": 165,
-        "link": "https://www.aviasales.com/search/AEP1812GRU1?t=LA17975901001797600000000165AEPGRU_0971c8ed67137a29705d63feac9e259c_18371&search_date=08122026&expected_price_uuid=01a25721-a739-8031-6f9c-0eb2ee2f3622&static_fare_key=TY%7CP0%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=RdCf1nRX6tqkC5Rwhns84g&origin_airports=0&destination_airports=0&expected_price_source=share&expected_price_currency=usd&expected_price=222",
-        "tipo": "ida",
-        "exacto": true
-      }
-    },
-    {
-      "ruta": "EZE-GRU-2026-12",
-      "origen": "EZE",
-      "origen_ciudad": "Buenos Aires",
-      "destino_key": "sao_paulo",
-      "destino_nombre": "San Pablo",
-      "destino_pais": "Brasil",
-      "destino_emoji": "🇧🇷",
-      "region": "sudamerica",
-      "aeropuerto": "GRU",
-      "aeropuerto_ciudad": "San Pablo (Guarulhos)",
-      "moneda": "USD",
-      "ym": "2026-12",
-      "consultado": "2026-12-13T09:24:05-03:00",
-      "mejor_precio_millas": 148900,
-      "mejor_fecha": "2026-12-31",
-      "dias_min": [
-        "2026-12-31"
-      ],
-      "price_range": 1,
-      "quartil_bandas": [
-        {
-          "minPrice": 66500,
-          "maxPrice": 190425
-        },
-        {
-          "minPrice": 190426,
-          "maxPrice": 314350
-        },
-        {
-          "minPrice": 314351,
-          "maxPrice": 438275
-        },
-        {
-          "minPrice": 438276,
-          "maxPrice": 562200
-        }
-      ],
-      "parcial": false,
-      "dias_esperados": null,
-      "min_declarado": 66500,
-      "nivel": "normal",
-      "motivos": [
-        "está en el 25% más barato de esta ruta",
-        "un 122% sobre el promedio"
-      ],
-      "promedio_historico": 66946,
-      "dias": [
-        {
-          "date": "2026-12-29",
-          "miles": 183400,
-          "price_range": 1,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2026-12-30",
-          "miles": 170300,
-          "price_range": 1,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        },
-        {
-          "date": "2026-12-31",
-          "miles": 148900,
-          "price_range": 1,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "socias"
-        }
-      ],
-      "total_dias_disponibles": 3,
-      "cash": {
-        "precio": 204.0,
-        "moneda": "usd",
-        "fecha": "2026-12-13",
-        "aerolinea": "AC",
-        "escalas": 0,
-        "duracion_min": 160,
-        "link": "https://www.aviasales.com/search/EZE1312GRU1?t=AC17971803001797189900000160EZEGRU_86ea8693af38f2dbae5537bf2165f46c_17057&search_date=08122026&expected_price_uuid=01a25543-ad56-8030-a4d8-c578e8f91b8e&static_fare_key=TY%7CP1%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=zo7J_CVISpBUA8GVwU2ZcA&origin_airports=0&destination_airports=0&expected_price_source=share&expected_price_currency=usd&expected_price=204",
-        "tipo": "ida",
-        "exacto": true
-      }
-    },
-    {
       "ruta": "AEP-GIG-2026-12",
       "origen": "AEP",
       "origen_ciudad": "Buenos Aires",
@@ -8656,7 +8386,7 @@
       "aeropuerto_ciudad": "Río (Galeão)",
       "moneda": "USD",
       "ym": "2026-12",
-      "consultado": "2026-12-13T09:23:46-03:00",
+      "consultado": "2026-12-13T11:24:15-03:00",
       "mejor_precio_millas": 164200,
       "mejor_fecha": "2026-12-31",
       "dias_min": [
@@ -8687,9 +8417,9 @@
       "nivel": "normal",
       "motivos": [
         "está en el 25% más barato de esta ruta",
-        "un 120% sobre el promedio"
+        "un 119% sobre el promedio"
       ],
-      "promedio_historico": 74614,
+      "promedio_historico": 74935,
       "dias": [
         {
           "date": "2026-12-29",
@@ -8730,91 +8460,6 @@
       }
     },
     {
-      "ruta": "AEP-BRC-2026-12",
-      "origen": "AEP",
-      "origen_ciudad": "Buenos Aires",
-      "destino_key": "bariloche",
-      "destino_nombre": "Bariloche",
-      "destino_pais": "Argentina",
-      "destino_emoji": "🏔️",
-      "region": "cabotaje",
-      "aeropuerto": "BRC",
-      "aeropuerto_ciudad": "Bariloche",
-      "moneda": "ARS",
-      "ym": "2026-12",
-      "consultado": "2026-12-13T09:23:13-03:00",
-      "mejor_precio_millas": 176300,
-      "mejor_fecha": "2026-12-31",
-      "dias_min": [
-        "2026-12-31"
-      ],
-      "price_range": 2,
-      "quartil_bandas": [
-        {
-          "minPrice": 51100,
-          "maxPrice": 129325
-        },
-        {
-          "minPrice": 129326,
-          "maxPrice": 207550
-        },
-        {
-          "minPrice": 207551,
-          "maxPrice": 285775
-        },
-        {
-          "minPrice": 285776,
-          "maxPrice": 364000
-        }
-      ],
-      "parcial": false,
-      "dias_esperados": null,
-      "min_declarado": 51100,
-      "nivel": "normal",
-      "motivos": [
-        "un 224% sobre el promedio"
-      ],
-      "promedio_historico": 54347,
-      "dias": [
-        {
-          "date": "2026-12-29",
-          "miles": 300100,
-          "price_range": 4,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "ambas"
-        },
-        {
-          "date": "2026-12-30",
-          "miles": 243500,
-          "price_range": 3,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "ambas"
-        },
-        {
-          "date": "2026-12-31",
-          "miles": 176300,
-          "price_range": 2,
-          "is_lowest": false,
-          "fare_type": "SMILES_CLUB",
-          "fuente": "ambas"
-        }
-      ],
-      "total_dias_disponibles": 3,
-      "cash": {
-        "precio": 201.0,
-        "moneda": "usd",
-        "fecha": "2026-12-21",
-        "aerolinea": "AR",
-        "escalas": 0,
-        "duracion_min": 145,
-        "link": "https://www.aviasales.com/search/AEP2112BRC1?t=AR17978730001797881700000145AEPBRC_8657f0ebd6ca5488d3f8ee4fefd8998e_16648&search_date=06122026&expected_price_uuid=01a24d3b-cda8-8031-6a69-ef8022a21ea9&static_fare_key=TY%7CP0%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=cDe2LAPfRwOqXEBLcAp8ag&origin_airports=0&expected_price_source=share&expected_price_currency=usd&expected_price=201",
-        "tipo": "ida",
-        "exacto": true
-      }
-    },
-    {
       "ruta": "EZE-BRC-2026-12",
       "origen": "EZE",
       "origen_ciudad": "Buenos Aires",
@@ -8827,7 +8472,7 @@
       "aeropuerto_ciudad": "Bariloche",
       "moneda": "ARS",
       "ym": "2026-12",
-      "consultado": "2026-12-13T09:23:04-03:00",
+      "consultado": "2026-12-13T11:23:31-03:00",
       "mejor_precio_millas": 183400,
       "mejor_fecha": "2026-12-31",
       "dias_min": [
@@ -8857,9 +8502,9 @@
       "min_declarado": 51100,
       "nivel": "normal",
       "motivos": [
-        "un 359% sobre el promedio"
+        "un 353% sobre el promedio"
       ],
-      "promedio_historico": 39988,
+      "promedio_historico": 40482,
       "dias": [
         {
           "date": "2026-12-30",
